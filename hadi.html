@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hadi — Pahlawan Panaikang</title>
+  <style>
+   :root { --accent: hsl(25, 85%, 55%); --background: hsl(210, 20%, 12%); --card-bg: hsl(210, 20%, 18%); --text-color: hsl(210, 15%, 90%); --light-text: hsl(210, 10%, 65%); --border-color: rgba(255, 255, 255, 0.08); }
+   body { font-family: system-ui, sans-serif; margin: 0; background: var(--background); color: var(--text-color); }
+   .container { max-width: 900px; margin: 32px auto; padding: 20px; background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border-color); }
+   header { display: flex; gap: 18px; align-items: center; margin-bottom: 20px; }
+   header img { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; background: #333; }
+   h1 { margin: 0; font-size: 1.6rem; color: var(--accent); }
+   .meta { color: var(--light-text); margin-top: 6px; }
+   .grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 18px; }
+   @media (min-width: 760px) { .grid { grid-template-columns: 1fr 320px; } }
+   article h2 { color: var(--accent); }
+   article p { line-height: 1.6; }
+   .card { background: hsl(210, 20%, 22%); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 10px; }
+   .label { font-weight: 600; color: var(--accent); }
+   .badge { display: inline-block; padding: 6px 8px; border-radius: 999px; background: hsl(25, 100%, 95%); color: hsl(25, 70%, 35%); font-weight: 600; font-size: 0.85rem; margin-right: 5px;}
+   .back-btn { display: inline-block; margin-top: 20px; text-decoration: none; color: var(--light-text); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 6px; }
+   .back-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="https://placehold.co/150x150/34495e/FFF?text=Foto+Tidak+Tersedia" alt="Foto Belum Tersedia" />
+      <div>
+        <h1>Hadi</h1>
+        <div class="meta">Blok C - No. 1</div>
+        <div class="badges">
+          <span class="badge">Prds</span>
+          <span class="badge">Yonif 708</span>
+          <span class="badge">Gugur</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article>
+        <h2>Profil Singkat</h2>
+        <p>Hadi adalah seorang prajurit yang bertugas di Batalyon Infanteri (Bn. Inf.) 708. Beliau gugur dalam menjalankan tugas negara pada masa-masa pergolakan daerah.</p>
+        <p>Pengorbanan beliau pada tanggal 17 Maret 1956 menjadi bukti kesetiaan terhadap Ibu Pertiwi.</p>
+        
+        <h3>Informasi Makam</h3>
+        <div class="card">
+            <p><strong>Kesatuan:</strong> Prds. Bn. Inf. 708</p>
+            <p><strong>Status:</strong> Gugur</p>
+            <p><strong>Tanggal Gugur:</strong> 17 Maret 1956</p>
+            <p><strong>Lokasi Detail:</strong> Nomor 1</p>
+        </div>
+      </article>
+      <aside>
+        <div class="card">
+          <div class="label">Data Tokoh</div>
+          <p><strong>Nama:</strong> Hadi</p>
+          <p><strong>Pangkat:</strong> Prds (Prajurit)</p>
+          <p><strong>Status:</strong> Gugur dalam Tugas</p>
+        </div>
+      </aside>
+    </section>
+    <a href="index.html" class="back-btn">← Kembali ke Daftar Utama</a>
+  </div>
+</body>
+</html>

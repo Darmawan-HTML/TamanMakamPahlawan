@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Book Pahlawan TMP Panaikang</title>
+  <style>
+    :root {
+      --primary: hsl(25, 85%, 55%);
+      --background: hsl(210, 20%, 12%);
+      --card-bg: hsl(210, 20%, 18%);
+      --text-color: hsl(210, 15%, 90%);
+      --light-text: hsl(210, 10%, 65%);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--background);
+      color: var(--text-color);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .ebook-content {
+      padding: 20px 40px 40px 40px;
+    }
+
+    .ebook-content > h1 {
+      text-align: center;
+      color: var(--primary);
+      font-size: 2.2rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 15px;
+      margin-bottom: 10px;
+    }
+    
+    .ebook-content > p.subtitle {
+      text-align: center;
+      color: var(--light-text);
+      font-size: 1.1rem;
+      margin-top: 0;
+      margin-bottom: 40px;
+    }
+
+    /* Divider per Blok */
+    .block-title {
+        background: rgba(255,255,255,0.05);
+        color: var(--primary);
+        padding: 10px 20px;
+        margin: 40px 0 20px 0;
+        border-left: 5px solid var(--primary);
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    .ebook-chapter {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .ebook-chapter:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    
+    .ebook-chapter::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    .ebook-chapter img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      float: left;
+      margin-right: 25px;
+      margin-bottom: 10px;
+      opacity: 0.9;
+      background-color: #2c3e50; /* Fallback color */
+    }
+
+    .ebook-chapter h2 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-top: 0;
+      margin-bottom: 5px;
+    }
+
+    .ebook-chapter .meta {
+      color: var(--light-text);
+      font-size: 1.1rem;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+    
+    .ebook-chapter h3 {
+        color: var(--text-color);
+        font-size: 1.3rem;
+        margin-top: 25px;
+        margin-bottom: 10px;
+    }
+    
+    .ebook-chapter p {
+        color: var(--text-color);
+        text-align: justify;
+    }
+    
+    .ebook-chapter .data-singkat {
+        background: var(--background);
+        border: 1px solid rgba(255,255,255,0.05);
+        border-left: 4px solid var(--primary);
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        font-size: 0.95rem;
+    }
+    
+    .ebook-chapter .data-singkat p {
+        margin: 5px 0;
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      :root { --primary: hsl(25, 85%, 55%); --background: #fff; --card-bg: #fff; --text-color: #111; --light-text: #555; }
+      .container { box-shadow: none; border: none; margin: 0; max-width: 100%; }
+      .ebook-chapter { page-break-inside: avoid; }
+    }
+    
+    @media (max-width: 600px) {
+        .ebook-chapter img { float: none; width: 100%; height: auto; margin-bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="ebook-content">
+      <h1>Daftar Pahlawan TMP Panaikang</h1>
+      <p class="subtitle">Rangkuman lengkap pahlawan yang dimakamkan di Taman Makam Pahlawan Panaikang</p>
+
+      <div class="block-title">Blok I</div>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SH" alt="Hj. Sri Hamdiking" />
+        <h2>Hj. Sri Hamdiking</h2>
+        <div class="meta">Blok I - No. 1</div>
+        <h3>Profil Singkat</h3>
+        <p>Hj. Sri Hamdiking adalah seorang srikandi pejuang yang tercatat sebagai Veteran Pejuang Kemerdekaan Republik Indonesia Golongan A. Beliau mengabdikan masa mudanya dengan pangkat Sersan Mayor, turut serta dalam perjuangan mempertahankan kedaulatan bangsa.</p>
+        <div class="data-singkat">
+          <p><strong>Pangkat:</strong> Sersan Mayor Purn</p>
+          <p><strong>Lahir:</strong> 27 Maret 1924</p>
+          <p><strong>Wafat:</strong> 09 April 2009</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MT" alt="Muh. Taiyeb" />
+        <h2>Muh. Taiyeb</h2>
+        <div class="meta">Blok I - No. 2</div>
+        <h3>Profil Singkat</h3>
+        <p>Muh. Taiyeb adalah anggota kepolisian (Polri) dengan pangkat terakhir Pembantu Letnan Satu (Peltu). Beliau dianugerahi gelar Veteran PKRI Golongan A atas jasa-jasanya dalam perjuangan kemerdekaan.</p>
+        <div class="data-singkat">
+          <p><strong>NRP:</strong> 263598</p>
+          <p><strong>Lahir:</strong> 02 Februari 1927</p>
+          <p><strong>Wafat:</strong> 27 April 2009</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HN" alt="H. Nurdin" />
+        <h2>H. Nurdin</h2>
+        <div class="meta">Blok I - No. 3</div>
+        <h3>Profil Singkat</h3>
+        <p>Lettu (Purn) H. Nurdin adalah seorang perwira pertama yang mengabdikan diri pada bangsa dan negara. Beliau tercatat sebagai anggota Veteran Golongan B.</p>
+        <div class="data-singkat">
+          <p><strong>Pangkat:</strong> Lettu Purn</p>
+          <p><strong>Lahir:</strong> 07 Mei 1927</p>
+          <p><strong>Wafat:</strong> 01 Juni 2009</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AA" alt="H. Andi Abd. Rachman" />
+        <h2>H. Andi Abd. Rachman</h2>
+        <div class="meta">Blok I - No. 4</div>
+        <h3>Profil Singkat</h3>
+        <p>H. Andi Abd. Rachman adalah purnawirawan TNI yang pernah menjabat sebagai Bintara Tinggi (Bati) Intel di Kodim 1408/BS. Perannya dalam bidang intelijen teritorial sangat krusial pada masanya.</p>
+        <div class="data-singkat">
+          <p><strong>Pangkat:</strong> Peltu Purn</p>
+          <p><strong>Lahir:</strong> 01 Desember 1932</p>
+          <p><strong>Wafat:</strong> 25 Juni 2009</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MD" alt="Hj. Maryanti Djafar" />
+        <h2>Hj. Maryanti Djafar</h2>
+        <div class="meta">Blok I - No. 5</div>
+        <h3>Profil Singkat</h3>
+        <p>Hj. Maryanti Djafar adalah pejuang wanita yang tangguh. Dengan pangkat Sersan Mayor, beliau membuktikan dedikasinya di medan perjuangan dan diakui sebagai Veteran PKRI Golongan B.</p>
+        <div class="data-singkat">
+          <p><strong>Pangkat:</strong> Serma Purn</p>
+          <p><strong>Lahir:</strong> 26 Desember 1921</p>
+          <p><strong>Wafat:</strong> 07 Juli 2009</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=JL" alt="H. M. Jasin Limpo" />
+        <h2>H. M. Jasin Limpo</h2>
+        <div class="meta">Blok I - No. 6</div>
+        <h3>Profil Singkat</h3>
+        <p>Kolonel (Purn) H. M. Jasin Limpo adalah tokoh pejuang kemerdekaan dan tokoh masyarakat yang sangat dihormati di Sulawesi Selatan. Beliau mendirikan organisasi kelaskaran PARRIS di Gowa dan merupakan ayah dari tokoh-tokoh penting di Sulsel.</p>
+        <div class="data-singkat">
+          <p><strong>Kesatuan:</strong> Kodam XIV Hasanuddin</p>
+          <p><strong>Lahir:</strong> 17 April 1924 (Gowa)</p>
+          <p><strong>Wafat:</strong> 04 Agustus 2009</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AH" alt="Abd. Halim" />
+        <h2>Abd. Halim</h2>
+        <div class="meta">Blok I - No. 7</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor (Purn) Abd. Halim adalah perwira menengah yang bertugas di Kowilhan (Komando Wilayah Pertahanan) III. Beliau diakui sebagai Veteran Pejuang Kemerdekaan Golongan A.</p>
+        <div class="data-singkat">
+          <p><strong>Pangkat:</strong> Mayor Purn</p>
+          <p><strong>Lahir:</strong> 28 Februari 1929</p>
+          <p><strong>Wafat:</strong> 08 November 2009</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SH" alt="Soewito Hadisoemarto" />
+        <h2>Soewito Hadisoemarto</h2>
+        <div class="meta">Blok I - No. 8</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor (Purn) Soewito Hadisoemarto mengabdikan diri di kesatuan Keuangan Kodam (Kudam) VII Wirabuana. Beliau wafat pada akhir tahun 2009.</p>
+        <div class="data-singkat">
+          <p><strong>Pangkat:</strong> Mayor Purn</p>
+          <p><strong>Lahir:</strong> 01 Januari 1927</p>
+          <p><strong>Wafat:</strong> 26 Desember 2009</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HM" alt="H. M. A Hasanuddin" />
+        <h2>H. M. A Hasanuddin</h2>
+        <div class="meta">Blok I - No. 9</div>
+        <h3>Profil Singkat</h3>
+        <p>Kapten (Purn) H. M. A Hasanuddin adalah perwira TNI AD yang setia pada sumpah prajurit. Jasa-jasanya dalam perjuangan kemerdekaan diakui dengan status Veteran PKRI.</p>
+        <div class="data-singkat">
+          <p><strong>Pangkat:</strong> Kapten Purn TNI AD</p>
+          <p><strong>Lahir:</strong> 25 Agustus 1925</p>
+          <p><strong>Wafat:</strong> 29 Desember 2009</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HR" alt="H. Ramli Martabat" />
+        <h2>H. Ramli Martabat</h2>
+        <div class="meta">Blok I - No. 10</div>
+        <h3>Profil Singkat</h3>
+        <p>Pelda (Purn) H. Ramli Martabat adalah bintara senior yang lahir pada masa kolonial dan berjuang untuk republik. Beliau wafat pada tahun 2011.</p>
+        <div class="data-singkat">
+          <p><strong>Pangkat:</strong> Pelda Purn</p>
+          <p><strong>Lahir:</strong> Tahun 1925</p>
+          <p><strong>Wafat:</strong> 26 Januari 2011</p>
+        </div>
+      </article>
+      <div class="block-title">Blok J</div>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=LS" alt="Luter Sima" />
+        <h2>Luter Sima</h2>
+        <div class="meta">Blok J - No. 1</div>
+        <h3>Profil Singkat</h3>
+        <p>Prada Luter Sima adalah prajurit muda dari Brimkie 35 POE yang gugur dalam tugas operasi pada tahun 1967. Pengorbanannya menjadi bukti kesetiaan terhadap negara.</p>
+        <div class="data-singkat">
+          <p><strong>Kesatuan:</strong> Brimkie 35 POE</p>
+          <p><strong>Status:</strong> Gugur</p>
+          <p><strong>Tanggal:</strong> 03 Oktober 1967</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=YM" alt="Yusuf Mohon" />
+        <h2>Yusuf Mohon</h2>
+        <div class="meta">Blok J - No. 2</div>
+        <h3>Profil Singkat</h3>
+        <p>Pelda Yusuf Mohon dari Yonarmed 6175 tewas dalam menjalankan tugas militer pada tahun 1975. Beliau mengabdi di satuan artileri medan.</p>
+        <div class="data-singkat">
+          <p><strong>Kesatuan:</strong> Yonarmed 6175</p>
+          <p><strong>Status:</strong> Tewas (TWS)</p>
+          <p><strong>Tanggal:</strong> 06 Juni 1975</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=EM" alt="Empulembang" />
+        <h2>Empulembang</h2>
+        <div class="meta">Blok J - No. 3</div>
+        <h3>Profil Singkat</h3>
+        <p>Bratu Empulembang adalah anggota kepolisian yang bertugas di Komando Kota Besar (Komtabes) Ujung Pandang. Beliau tewas dalam tugas pada tahun 1978.</p>
+        <div class="data-singkat">
+          <p><strong>Kesatuan:</strong> Komtabes UP</p>
+          <p><strong>Status:</strong> Tewas</p>
+          <p><strong>Tanggal:</strong> 28 Oktober 1978</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MU" alt="Mezak Urath" />
+        <h2>Mezak Urath</h2>
+        <div class="meta">Blok J - No. 4</div>
+        <h3>Profil Singkat</h3>
+        <p>Peltu (Purn) Mezak Urath mengabdikan dirinya di bidang kesehatan militer (Kesdam) VII Wirabuana hingga akhir hayatnya pada tahun 1979.</p>
+        <div class="data-singkat">
+          <p><strong>Kesatuan:</strong> Kesdam VII WRB</p>
+          <p><strong>Wafat:</strong> 04 Januari 1979</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=CT" alt="Christian Toisutta" />
+        <h2>Christian Toisutta</h2>
+        <div class="meta">Blok J - No. 5</div>
+        <h3>Profil Singkat</h3>
+        <p>Letnan Kolonel (Purn) Christian Toisutta adalah perwira menengah di Kodam XIV Hasanuddin. Beliau wafat pada tahun 1980.</p>
+        <div class="data-singkat">
+          <p><strong>Kesatuan:</strong> Dam XIV/HN</p>
+          <p><strong>Wafat:</strong> 07 April 1980</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=YN" alt="Yulius Ngengkang" />
+        <h2>Yulius Ngengkang</h2>
+        <div class="meta">Blok J - No. 6</div>
+        <h3>Profil Singkat</h3>
+        <p>Prada Yulius Ngengkang adalah prajurit pasukan elit infanteri lintas udara (Yonif Linud 700). Beliau wafat pada tahun 1980.</p>
+        <div class="data-singkat">
+          <p><strong>Kesatuan:</strong> Yonif Lidup 700 BS</p>
+          <p><strong>Wafat:</strong> 18 September 1980</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=WG" alt="Wagiran" />
+        <h2>Wagiran</h2>
+        <div class="meta">Blok J - No. 7</div>
+        <h3>Profil Singkat</h3>
+        <p>Peltu Wagiran adalah prajurit TNI AU yang bertugas di Skadron Udara 5. Beliau gugur dalam medan tugas pada tahun 1985.</p>
+        <div class="data-singkat">
+          <p><strong>Kesatuan:</strong> Skadron Udara 5</p>
+          <p><strong>Status:</strong> Gugur</p>
+          <p><strong>Tanggal:</strong> 23 November 1985</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AH" alt="A. H. Hutagalung" />
+        <h2>A. H. Hutagalung</h2>
+        <div class="meta">Blok J - No. 8</div>
+        <h3>Profil Singkat</h3>
+        <p>Peltu (Purn) A. H. Hutagalung adalah Bintara Tinggi (Bati) di Kodam VII Wirabuana. Beliau wafat pada tahun 1986.</p>
+        <div class="data-singkat">
+          <p><strong>Kesatuan:</strong> Bati Kodam VII/WRB</p>
+          <p><strong>Wafat:</strong> 24 Januari 1986</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=PT" alt="Petrus Tarupay" />
+        <h2>Petrus Tarupay</h2>
+        <div class="meta">Blok J - No. 9</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor (Purn) Petrus Tarupay adalah veteran pejuang yang melanjutkan pengabdian di Dam VII Wirabuana hingga wafat pada tahun 1987.</p>
+        <div class="data-singkat">
+          <p><strong>Status:</strong> Veteran PKRI</p>
+          <p><strong>Wafat:</strong> 11 Juni 1987</p>
+        </div>
+      </article>
+
+      <div class="block-title">Blok P</div>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HB" alt="H. Bachtiar" />
+        <h2>H. Bachtiar (Karaeng Leo)</h2>
+        <div class="meta">Blok P - No. 1</div>
+        <h3>Profil Singkat</h3>
+        <p>Brigjen TNI (Purn) H. Bachtiar adalah tokoh militer dan pejuang kemerdekaan asal Jeneponto. Dikenal dengan julukan Karaeng Leo, beliau adalah tokoh veteran yang sangat dihormati.</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 18 Agustus 1930</p>
+          <p><strong>Wafat:</strong> 27 Juli 2021</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SP" alt="Saiman Pombala" />
+        <h2>Saiman Pombala</h2>
+        <div class="meta">Blok P - No. 2</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor (Purn) Saiman Pombala adalah tokoh veteran yang pernah menjabat sebagai Ketua DPC LVRI Kota Makassar.</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 05 Oktober 1954</p>
+          <p><strong>Wafat:</strong> 29 Juli 2021</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MA" alt="Muhammad Alim" />
+        <h2>Muhammad Alim</h2>
+        <div class="meta">Blok P - No. 3</div>
+        <h3>Profil Singkat</h3>
+        <p>Dr. Muhammad Alim, S.H., M.Hum. adalah tokoh hukum nasional yang pernah menjabat sebagai Hakim Konstitusi RI (2008-2015).</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 21 April 1945</p>
+          <p><strong>Wafat:</strong> 18 Agustus 2021</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HL" alt="H. Liwang" />
+        <h2>H. Liwang</h2>
+        <div class="meta">Blok P - No. 4</div>
+        <h3>Profil Singkat</h3>
+        <p>H. Liwang adalah Veteran Pembela Kemerdekaan RI Golongan E yang wafat pada tahun 2021.</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 01 Desember 1950</p>
+          <p><strong>Wafat:</strong> 15 November 2021</p>
+        </div>
+      </article>
+
+      <div class="block-title">Blok O</div>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HY" alt="H. Yosfiah" />
+        <h2>H. Yosfiah</h2>
+        <div class="meta">Blok O - No. 1</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor H. Yosfiah adalah perwira menengah Kodam VII Wirabuana yang wafat pada tahun 2001.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 11 November 2001</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SS" alt="Slamet S. BC" />
+        <h2>Slamet S. BC</h2>
+        <div class="meta">Blok O - No. 2</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor Slamet S. BC adalah perwira Kodam VII/WRB yang wafat pada November 2001.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 21 November 2001</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AL" alt="Alwin" />
+        <h2>Alwin</h2>
+        <div class="meta">Blok O - No. 3</div>
+        <h3>Profil Singkat</h3>
+        <p>Praka Alwin adalah prajurit Yonif Linud 700 yang gugur dalam tugas operasi pada tahun 2001.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 22 November 2001</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SM" alt="Samsir" />
+        <h2>Samsir</h2>
+        <div class="meta">Blok O - No. 4</div>
+        <h3>Profil Singkat</h3>
+        <p>Prada Samsir adalah prajurit Yon Lidup 700 yang gugur dalam tugas pada 21 November 2001.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 21 November 2001</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HA" alt="H. Arifin Dg Sarro" />
+        <h2>H. Arifin Dg Sarro</h2>
+        <div class="meta">Blok O - No. 5</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor H. Arifin Dg Sarro adalah veteran pejuang Golongan A yang wafat pada tahun 2001.</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 10 Mei 1938</p>
+          <p><strong>Wafat:</strong> 26 November 2001</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HS" alt="H. Abd. Syahban. N" />
+        <h2>H. Abd. Syahban. N</h2>
+        <div class="meta">Blok O - No. 6</div>
+        <h3>Profil Singkat</h3>
+        <p>Kapten H. Abd. Syahban N. adalah perwira Kodam VII/WRB yang wafat pada akhir 2001.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 18 Desember 2001</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SO" alt="Soemarjo" />
+        <h2>Soemarjo</h2>
+        <div class="meta">Blok O - No. 7</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor Soemarjo adalah perwira Bekang (Perbekalan Angkutan) Dam VII/WRB. Beliau lahir di Solo.</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 15 November 1928</p>
+          <p><strong>Wafat:</strong> 18 Januari 2002</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HA" alt="H. A. Syamsul Arief" />
+        <h2>H. A. Syamsul Arief</h2>
+        <div class="meta">Blok O - No. 8</div>
+        <h3>Profil Singkat</h3>
+        <p>Letkol (Purn) H. A. Syamsul Arief adalah perwira menengah dan veteran pejuang Golongan A.</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 10 Januari 1926</p>
+          <p><strong>Wafat:</strong> 05 Februari 2002</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SZ" alt="Hj. Siti Zam Manhattan" />
+        <h2>Hj. Siti Zam Manhattan</h2>
+        <div class="meta">Blok O - No. 9</div>
+        <h3>Profil Singkat</h3>
+        <p>Lettu (Purn) Hj. Siti Zam Manhattan adalah srikandi TNI AL yang tercatat sebagai Veteran Golongan A.</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 07 Juli 1925</p>
+          <p><strong>Wafat:</strong> 11 Februari 2002</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AH" alt="Abd. Hadi Latief" />
+        <h2>Abd. Hadi Latief</h2>
+        <div class="meta">Blok O - No. 10</div>
+        <h3>Profil Singkat</h3>
+        <p>Peltu (Purn) Abd. Hadi Latief adalah anggota Polisi Militer (Pom) Dam VII Wirabuana.</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 10 Maret 1926</p>
+          <p><strong>Wafat:</strong> 14 Februari 2002</p>
+        </div>
+      </article>
+      <div class="block-title">Blok A</div>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AP" alt="Andi Pangerang Petta Rani" />
+        <h2>Andi Pangerang Petta Rani</h2>
+        <div class="meta">Blok A - No. 1</div>
+        <h3>Profil Singkat</h3>
+        <p>Andi Pangerang Petta Rani adalah Gubernur Sulawesi ke-IV. Tokoh birokrat dan pejuang yang sangat berjasa bagi Sulawesi Selatan.</p>
+        <div class="data-singkat">
+          <p><strong>Jabatan:</strong> Gubernur Sulawesi</p>
+          <p><strong>Lahir:</strong> 14 Mei 1903</p>
+          <p><strong>Wafat:</strong> 12 Agustus 1975</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AS" alt="Abdullah Saleh Tompo" />
+        <h2>Abdullah Saleh Tompo</h2>
+        <div class="meta">Blok A - No. 2</div>
+        <h3>Profil Singkat</h3>
+        <p>Abdullah Saleh Tompo adalah Sekretaris I organisasi perjuangan Lipang Bajeng. Wafat di usia muda pada tahun 1946.</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 29 September 1924</p>
+          <p><strong>Wafat:</strong> 08 Agustus 1946</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HM" alt="H. Muharram Djaya" />
+        <h2>H. Muharram Djaya</h2>
+        <div class="meta">Blok A - No. 3</div>
+        <h3>Profil Singkat</h3>
+        <p>Letkol (Purn) H. Muharram Djaya adalah perwira menengah veteran yang lahir di Baebunta dan wafat di Makassar.</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 15 Agustus 1926</p>
+          <p><strong>Wafat:</strong> 16 September 2003</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HB" alt="H. Hasan Basri" />
+        <h2>H. Hasan Basri</h2>
+        <div class="meta">Blok A - No. 4</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor H. Hasan Basri adalah perwira Hubdam (Perhubungan) VII/WRB yang wafat pada tahun 2004.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 14 Januari 2004</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MY" alt="Moh Yusuf SB" />
+        <h2>Moh Yusuf SB</h2>
+        <div class="meta">Blok A - No. 5</div>
+        <h3>Profil Singkat</h3>
+        <p>Moh Yusuf SB adalah pejuang yang gugur dalam tugas pada tahun 1967.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 12 Juli 1967</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HA" alt="H. Ady Mangilep" />
+        <h2>H. Ady Mangilep</h2>
+        <div class="meta">Blok A - No. 6</div>
+        <h3>Profil Singkat</h3>
+        <p>Kolonel Infanteri (Purn) H. Ady Mangilep adalah perwira menengah Skodam VII Wirabuana, veteran pejuang Golongan A.</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 29 Oktober 1930</p>
+          <p><strong>Wafat:</strong> 28 September 2003</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HA" alt="H. Arsyad M" />
+        <h2>H. Arsyad M</h2>
+        <div class="meta">Blok A - No. 7</div>
+        <h3>Profil Singkat</h3>
+        <p>Kapten H. Arsyad M adalah perwira PLP yang diakui sebagai veteran pejuang Golongan A.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 03 Januari 2004</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HD" alt="Hardiyono" />
+        <h2>Hardiyono</h2>
+        <div class="meta">Blok A - No. 8</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor (Purn) Hardiyono dari P VII Wirabuana, veteran pejuang Golongan A.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 07 Januari 2004</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HI" alt="H. Ince Achmad Saleh Dg. Tompo" />
+        <h2>H. Ince Achmad Saleh Dg. Tompo</h2>
+        <div class="meta">Blok A - No. 9</div>
+        <h3>Profil Singkat</h3>
+        <p>H. Ince Achmad Saleh Dg. Tompo adalah mantan Residen (Kepala Wilayah) Sulawesi Selatan dan Tenggara.</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 15 Januari 1909</p>
+          <p><strong>Wafat:</strong> 04 September 1961</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HR" alt="H. M. Riri Amin Daud" />
+        <h2>H. M. Riri Amin Daud</h2>
+        <div class="meta">Blok A - No. 10</div>
+        <h3>Profil Singkat</h3>
+        <p>Letkol (Purn) H. M. Riri Amin Daud adalah perwira Dam VII Wirabuana, veteran pejuang Golongan A.</p>
+        <div class="data-singkat">
+          <p><strong>Lahir:</strong> 13 Juni 1926</p>
+          <p><strong>Wafat:</strong> 03 Juni 2004</p>
+        </div>
+      </article>
+
+      <div class="block-title">Blok C</div>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HD" alt="Hadi" />
+        <h2>Hadi</h2>
+        <div class="meta">Blok C - No. 1</div>
+        <h3>Profil Singkat</h3>
+        <p>Prds Hadi dari Bn. Inf. 708 gugur dalam tugas pada tahun 1956.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 17 Maret 1956</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=DJ" alt="Djabir" />
+        <h2>Djabir</h2>
+        <div class="meta">Blok C - No. 2</div>
+        <h3>Profil Singkat</h3>
+        <p>Prdd Djabir dari BN. 704 gugur dalam tugas pada tahun 1955.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 22 Desember 1955</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AN" alt="Aning" />
+        <h2>Aning</h2>
+        <div class="meta">Blok C - No. 3</div>
+        <h3>Profil Singkat</h3>
+        <p>Prds Aning dari Bn. 15 gugur pada tahun 1950.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 13 November 1950</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MP" alt="Mappanganro" />
+        <h2>Mappanganro</h2>
+        <div class="meta">Blok C - No. 4</div>
+        <h3>Profil Singkat</h3>
+        <p>Pratu Mappanganro dari PHB Hubdam VII/WRB wafat pada tahun 1955.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 13 Januari 1955</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=ES" alt="Emmy Saelan" />
+        <h2>Emmy Saelan</h2>
+        <div class="meta">Blok C - No. 5</div>
+        <h3>Profil Singkat</h3>
+        <p>Emmy Saelan adalah Komandan LAPRIS bagian medis/tempur. Beliau gugur meledakkan granat saat terkepung musuh di Kassi-Kassi.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 24 Januari 1947</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=UD" alt="U. Djafar" />
+        <h2>U. Djafar</h2>
+        <div class="meta">Blok C - No. 6</div>
+        <h3>Profil Singkat</h3>
+        <p>Kapten U. Djafar adalah Komandan KMKG yang gugur dalam tugas pada tahun 1950.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 06 Agustus 1950</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SP" alt="Suparman" />
+        <h2>Suparman</h2>
+        <div class="meta">Blok C - No. 7</div>
+        <h3>Profil Singkat</h3>
+        <p>Prds Suparman dari Bn. Siliwangi gugur dalam tugas pada tahun 1950.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 16 November 1950</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SD" alt="Sudarjo" />
+        <h2>Sudarjo</h2>
+        <div class="meta">Blok C - No. 8</div>
+        <h3>Profil Singkat</h3>
+        <p>Prds Sudarjo dari Bn. 3 Mei gugur dalam tugas pada tahun 1950.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 13 November 1950</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SK" alt="Sukarno" />
+        <h2>Sukarno</h2>
+        <div class="meta">Blok C - No. 9</div>
+        <h3>Profil Singkat</h3>
+        <p>Sersan Sukarno dari Bn. 26 meninggal dalam tugas pada tahun 1950.</p>
+        <div class="data-singkat">
+          <p><strong>Meninggal:</strong> 19 November 1950</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MC" alt="Machmud" />
+        <h2>Machmud</h2>
+        <div class="meta">Blok C - No. 10</div>
+        <h3>Profil Singkat</h3>
+        <p>Prdd Machmud dari Bn. 716 meninggal dalam tugas pada tahun 1950.</p>
+        <div class="data-singkat">
+          <p><strong>Meninggal:</strong> 22 November 1950</p>
+        </div>
+      </article>
+
+      <div class="block-title">Blok B</div>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SJ" alt="Soekijem" />
+        <h2>Soekijem</h2>
+        <div class="meta">Blok B - No. 1</div>
+        <h3>Profil Singkat</h3>
+        <p>Prds Soekijem dari Bn Inf. 505 gugur dalam tugas pada tahun 1956.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 12 Juni 1956</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SR" alt="Sinrang" />
+        <h2>Sinrang</h2>
+        <div class="meta">Blok B - No. 2</div>
+        <h3>Profil Singkat</h3>
+        <p>Kopral Sinrang dari Bn. Inf. 704 gugur dalam tugas pada tahun 1957.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 03 April 1957</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=DJ" alt="Djohan" />
+        <h2>Djohan</h2>
+        <div class="meta">Blok B - No. 3</div>
+        <h3>Profil Singkat</h3>
+        <p>Kopda Djohan dari Yonif 718 gugur dalam tugas pada tahun 1957.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 22 Desember 1957</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=LD" alt="Ladjaga" />
+        <h2>Ladjaga</h2>
+        <div class="meta">Blok B - No. 4</div>
+        <h3>Profil Singkat</h3>
+        <p>Prds Ladjaga dari Bn Inf 716 gugur dalam tugas pada tahun 1958.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 26 Februari 1958</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=BC" alt="Bachtiar" />
+        <h2>Bachtiar</h2>
+        <div class="meta">Blok B - No. 5</div>
+        <h3>Profil Singkat</h3>
+        <p>Pratu Bachtiar dari Yonif BS 1 gugur dalam tugas pada tahun 1959.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 23 Maret 1959</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MA" alt="M. Amin" />
+        <h2>M. Amin</h2>
+        <div class="meta">Blok B - No. 6</div>
+        <h3>Profil Singkat</h3>
+        <p>Prajurit M. Amin dari L.T.P.R. KDM SST gugur dalam tugas pada tahun 1958.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 27 Januari 1958</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SP" alt="Soepardi" />
+        <h2>Soepardi</h2>
+        <div class="meta">Blok B - No. 7</div>
+        <h3>Profil Singkat</h3>
+        <p>Klasi Soepardi dari ALRI KKO (Marinir) gugur dalam tugas pada tahun 1956.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 22 November 1956</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AM" alt="Abd. Muin" />
+        <h2>Abd. Muin</h2>
+        <div class="meta">Blok B - No. 8</div>
+        <h3>Profil Singkat</h3>
+        <p>Lts. Bs. Abd. Muin dari Bn. 704 gugur dalam tugas pada tahun 1958.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 13 Juni 1958</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SN" alt="Sinring" />
+        <h2>Sinring</h2>
+        <div class="meta">Blok B - No. 9</div>
+        <h3>Profil Singkat</h3>
+        <p>Sersan Sinring dari Bn. Inf. 718 gugur dalam tugas pada tahun 1957.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 23 Desember 1957</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SO" alt="Soerat" />
+        <h2>Soerat</h2>
+        <div class="meta">Blok B - No. 10</div>
+        <h3>Profil Singkat</h3>
+        <p>Prds Soerat dari Bn. Inf. 505 gugur dalam tugas pada tahun 1956.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 12 Juni 1956</p>
+        </div>
+      </article>
+      <div class="block-title">Blok L</div>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=LP" alt="Lanto Dg Pasewang" />
+        <h2>Lanto Dg Pasewang</h2>
+        <div class="meta">Blok L - No. 1</div>
+        <h3>Profil Singkat</h3>
+        <p>Lanto Daeng Pasewang adalah Gubernur Provinsi Sulawesi Selatan yang wafat pada tahun 1959.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 05 Maret 1959</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=BD" alt="Badau" />
+        <h2>Badau</h2>
+        <div class="meta">Blok L - No. 2</div>
+        <h3>Profil Singkat</h3>
+        <p>Pelda (Purn) Badau adalah prajurit Rindam XIV Hasanuddin yang wafat pada tahun 1967.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 02 Maret 1967</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AD" alt="A. Djamaluddin S" />
+        <h2>A. Djamaluddin S</h2>
+        <div class="meta">Blok L - No. 3</div>
+        <h3>Profil Singkat</h3>
+        <p>Prajurit A. Djamaluddin S dari PLT DET SUB TT VII gugur dalam tugas pada tahun 1955.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 27 Desember 1955</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HD" alt="Husain Donri" />
+        <h2>Husain Donri</h2>
+        <div class="meta">Blok L - No. 4</div>
+        <h3>Profil Singkat</h3>
+        <p>Praka Husain Donri dari Yonif 004 gugur dalam tugas pada tahun 1963.</p>
+        <div class="data-singkat">
+          <p><strong>Gugur:</strong> 09 Juli 1963</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=RB" alt="Roy Barsono" />
+        <h2>Roy Barsono</h2>
+        <div class="meta">Blok L - No. 5</div>
+        <h3>Profil Singkat</h3>
+        <p>Pelda CPM Roy Barsono adalah anggota Polisi Militer yang tewas dalam tugas pada tahun 1961.</p>
+        <div class="data-singkat">
+          <p><strong>Tewas:</strong> 23 Mei 1961</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=WS" alt="Wisnu" />
+        <h2>Wisnu</h2>
+        <div class="meta">Blok L - No. 6</div>
+        <h3>Profil Singkat</h3>
+        <p>Lettu Wisnu dari Skodam XIV Hasanuddin tewas dalam tugas pada tahun 1961.</p>
+        <div class="data-singkat">
+          <p><strong>Tewas:</strong> 23 Mei 1961</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MB" alt="M. Bonto" />
+        <h2>M. Bonto</h2>
+        <div class="meta">Blok L - No. 7</div>
+        <h3>Profil Singkat</h3>
+        <p>Sertu M. Bonto dari Hubdam VII/WRB wafat pada tahun 1990.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 26 Januari 1990</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SN" alt="Soenarto" />
+        <h2>Soenarto</h2>
+        <div class="meta">Blok L - No. 8</div>
+        <h3>Profil Singkat</h3>
+        <p>Koptu Soenarto dari Pomdam XIV Hasanuddin wafat pada tahun 1974.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 19 Desember 1974</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SM" alt="S. Muchtar Arfah" />
+        <h2>S. Muchtar Arfah</h2>
+        <div class="meta">Blok L - No. 9</div>
+        <h3>Profil Singkat</h3>
+        <p>Kapten (Purn) S. Muchtar Arfah dari Kodim 1409 tewas dalam tugas pada tahun 1973.</p>
+        <div class="data-singkat">
+          <p><strong>Tewas:</strong> 27 Juni 1973</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=UB" alt="Usman Bachtiar" />
+        <h2>Usman Bachtiar</h2>
+        <div class="meta">Blok L - No. 10</div>
+        <h3>Profil Singkat</h3>
+        <p>Kapten (Purn) Usman Bachtiar dari Ajendam VII wafat pada tahun 1992.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 20 Agustus 1992</p>
+        </div>
+      </article>
+
+      <div class="block-title">Blok M</div>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=RA" alt="R. Agus Suparmanto" />
+        <h2>R. Agus Suparmanto</h2>
+        <div class="meta">Blok M - No. 1</div>
+        <h3>Profil Singkat</h3>
+        <p>Letda (Purn) R. Agus Suparmanto adalah veteran pejuang Golongan A yang wafat pada 1994.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 25 September 1994</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AD" alt="A. Djunaid" />
+        <h2>A. Djunaid</h2>
+        <div class="meta">Blok M - No. 2</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor Inf A. Djunaid dari Skodam VII WRB wafat pada tahun 1993.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 05 Januari 1993</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MI" alt="M. Ishak Tartar" />
+        <h2>M. Ishak Tartar</h2>
+        <div class="meta">Blok M - No. 3</div>
+        <h3>Profil Singkat</h3>
+        <p>Kapten (Purn) M. Ishak Tartar adalah veteran pejuang Golongan A yang wafat pada 1993.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 29 Januari 1993</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MK" alt="Mangkau" />
+        <h2>Mangkau</h2>
+        <div class="meta">Blok M - No. 4</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor (Purn) Mangkau adalah veteran pejuang Golongan A yang wafat pada 1993.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 16 Juni 1993</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SR" alt="Sultan Dg. Radja" />
+        <h2>Sultan Dg. Radja</h2>
+        <div class="meta">Blok M - No. 5</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor (Purn) Sultan Dg. Radja adalah veteran pejuang Golongan A yang wafat pada 1992.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 30 Desember 1992</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MR" alt="M. Ridha Dg. Maelo" />
+        <h2>M. Ridha Dg. Maelo</h2>
+        <div class="meta">Blok M - No. 6</div>
+        <h3>Profil Singkat</h3>
+        <p>M. Ridha Dg. Maelo adalah PNS Golongan III C yang wafat pada tahun 1993.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 27 Februari 1993</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MS" alt="M. Sunusi Saiye" />
+        <h2>M. Sunusi Saiye</h2>
+        <div class="meta">Blok M - No. 7</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor (Purn) M. Sunusi Saiye dari Ajendam VII WRB wafat pada tahun 1993.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 29 Juni 1993</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=NS" alt="Nurdin M. Said" />
+        <h2>Nurdin M. Said</h2>
+        <div class="meta">Blok M - No. 8</div>
+        <h3>Profil Singkat</h3>
+        <p>Kapten (Purn) Nurdin M. Said adalah veteran pejuang Golongan A yang wafat pada 1993.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 19 Januari 1993</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HB" alt="Hasan Basri Soeid" />
+        <h2>Hasan Basri Soeid</h2>
+        <div class="meta">Blok M - No. 9</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor (Purn) Hasan Basri Soeid adalah veteran pejuang Golongan A yang wafat pada 1993.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 11 Februari 1993</p>
+        </div>
+      </article>
+
+      <div class="block-title">Blok N</div>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AS" alt="H. Andi Muh. Amin Syam" />
+        <h2>H. Andi Muh. Amin Syam</h2>
+        <div class="meta">Blok N - No. 1</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayjen TNI (Purn) H. Andi Muh. Amin Syam adalah mantan Gubernur Sulawesi Selatan.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 01 September 2023</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AR" alt="Dra. Hj. Aida Tallu Rahim" />
+        <h2>Dra. Hj. Aida Tallu Rahim</h2>
+        <div class="meta">Blok N - No. 2</div>
+        <h3>Profil Singkat</h3>
+        <p>Dra. Hj. Aida Tallu Rahim adalah veteran yang pernah menjabat sebagai anggota DPR/MPR RI.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 12 Januari 2000</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=BG" alt="Baco Gassing" />
+        <h2>Baco Gassing</h2>
+        <div class="meta">Blok N - No. 3</div>
+        <h3>Profil Singkat</h3>
+        <p>Sertu Baco Gassing dari Hubdam VII/WRB wafat pada tahun 2004.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 14 Januari 2004</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SO" alt="Soeyono" />
+        <h2>Soeyono</h2>
+        <div class="meta">Blok N - No. 4</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor (Purn) Soeyono dari Sdam VII/WRB wafat pada tahun 2000.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 31 Maret 2000</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AD" alt="Ahmad Diponegoro" />
+        <h2>Ahmad Diponegoro</h2>
+        <div class="meta">Blok N - No. 5</div>
+        <h3>Profil Singkat</h3>
+        <p>Lettu (Purn) Ahmad Diponegoro dari Dam VII/WRB wafat pada tahun 2000.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 01 April 2000</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=US" alt="H. Umar Said Suraatmadja" />
+        <h2>H. Umar Said Suraatmadja</h2>
+        <div class="meta">Blok N - No. 6</div>
+        <h3>Profil Singkat</h3>
+        <p>Brigjen (Purn) H. Umar Said Suraatmadja adalah perwira tinggi TNI AD yang wafat pada tahun 1999.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 22 Juni 1999</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MY" alt="H. Moch Yusuf, SH" />
+        <h2>H. Moch Yusuf, SH</h2>
+        <div class="meta">Blok N - No. 7</div>
+        <h3>Profil Singkat</h3>
+        <p>Letkol (Purn) H. Moch Yusuf, SH dari KWLH III wafat pada tahun 1997.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 10 November 1997</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=RN" alt="H. Raden Noorjatno" />
+        <h2>H. Raden Noorjatno</h2>
+        <div class="meta">Blok N - No. 8</div>
+        <h3>Profil Singkat</h3>
+        <p>Lettu (Purn) H. Raden Noorjatno dari Kodam VII WRB wafat pada tahun 1998.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 17 Mei 1998</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AS" alt="Atiek Soetedja" />
+        <h2>Atiek Soetedja</h2>
+        <div class="meta">Blok N - No. 9</div>
+        <h3>Profil Singkat</h3>
+        <p>Kolonel Inf (Purn) Atiek Soetedja dari Kodam VII WRB wafat pada tahun 1998.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 29 April 1998</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MB" alt="Mappaseling Betta" />
+        <h2>Mappaseling Betta</h2>
+        <div class="meta">Blok N - No. 10</div>
+        <h3>Profil Singkat</h3>
+        <p>Letkol Inf (Purn) Mappaseling Betta wafat pada tahun 1999.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 21 Desember 1999</p>
+        </div>
+      </article>
+
+      <div class="block-title">Blok K</div>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MI" alt="Muh. Idris" />
+        <h2>Muh. Idris</h2>
+        <div class="meta">Blok K - No. 1</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor (Purn) Muh. Idris adalah veteran pejuang Golongan A yang wafat pada tahun 1990.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 13 Juni 1990</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AM" alt="Drs. H. Andi Maulana Nyompa" />
+        <h2>Drs. H. Andi Maulana Nyompa</h2>
+        <div class="meta">Blok K - No. 2</div>
+        <h3>Profil Singkat</h3>
+        <p>Drs. H. Andi Maulana Nyompa adalah PNS Pembina Utama Muda yang juga veteran Golongan A.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 28 September 1986</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AR" alt="Abd. Rahman Amin" />
+        <h2>Abd. Rahman Amin</h2>
+        <div class="meta">Blok K - No. 3</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor Abd. Rahman Amin pernah menjabat Kasiterdim 1408/BS.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 29 April 1982</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SO" alt="Soekarno" />
+        <h2>Soekarno</h2>
+        <div class="meta">Blok K - No. 4</div>
+        <h3>Profil Singkat</h3>
+        <p>Letkol TNI AD Soekarno wafat pada tahun 1987.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 08 Juni 1987</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=MS" alt="M. Sadiran. G" />
+        <h2>M. Sadiran. G</h2>
+        <div class="meta">Blok K - No. 5</div>
+        <h3>Profil Singkat</h3>
+        <p>Mayor M. Sadiran G. dari Kodam VII WRB wafat pada tahun 1990.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 08 Februari 1990</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=HA" alt="Hamzah" />
+        <h2>Hamzah</h2>
+        <div class="meta">Blok K - No. 6</div>
+        <h3>Profil Singkat</h3>
+        <p>Kolonel (Purn) Hamzah dari Dam VII WRB, veteran pejuang, wafat pada tahun 1990.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 12 Februari 1990</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=LI" alt="Liong" />
+        <h2>Liong</h2>
+        <div class="meta">Blok K - No. 7</div>
+        <h3>Profil Singkat</h3>
+        <p>Pelda Liong dari Kodam XIV HN wafat pada tahun 1985.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 26 Mei 1985</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=SU" alt="Sukandar" />
+        <h2>Sukandar</h2>
+        <div class="meta">Blok K - No. 8</div>
+        <h3>Profil Singkat</h3>
+        <p>Peltu Sukandar dari Hubdam VII/WRB wafat pada tahun 1990.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 26 Januari 1990</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AA" alt="Adji Ardja Kasuma" />
+        <h2>Adji Ardja Kasuma</h2>
+        <div class="meta">Blok K - No. 9</div>
+        <h3>Profil Singkat</h3>
+        <p>Pelda (Purn) Adji Ardja Kasuma adalah veteran pejuang yang wafat pada tahun 1989.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 21 Maret 1989</p>
+        </div>
+      </article>
+
+      <article class="ebook-chapter">
+        <img src="https://placehold.co/160x160/34495e/FFF?text=AR" alt="Abdul Rivai Banto Kr. Bulu" />
+        <h2>Abdul Rivai Banto Kr. Bulu</h2>
+        <div class="meta">Blok K - No. 10</div>
+        <h3>Profil Singkat</h3>
+        <p>Abdul Rivai Banto Kr. Bulu adalah PNS Kejati Sulsel dan veteran pejuang Golongan A.</p>
+        <div class="data-singkat">
+          <p><strong>Wafat:</strong> 30 Juni 1984</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+</body>
+</html>
