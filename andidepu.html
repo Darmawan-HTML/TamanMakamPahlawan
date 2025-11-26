@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Andi Depu (Ibu Agung) — Pahlawan Nasional</title>
+  <meta name="description" content="Profil Andi Depu, Srikandi dari Tanah Mandar yang memimpin perjuangan rakyat Tinambung melawan Belanda."/>
+  <style>
+   :root {
+      /* Variabel Warna */
+      --accent: hsl(25, 85%, 55%);      /* Oranye */
+      --secondary: hsl(210, 30%, 25%);
+      --background: hsl(210, 20%, 12%);
+      --card-bg: hsl(210, 20%, 18%);
+      --text-color: hsl(210, 15%, 90%);
+      --light-text: hsl(210, 10%, 65%);
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      margin: 0;
+      background: var(--background);
+      color: var(--text-color);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 32px auto;
+      padding: 20px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-color);
+    }
+
+    header {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    header img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    h1 { margin: 0; font-size: 1.6rem; }
+    .meta { color: var(--light-text); margin-top: 6px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 760px) {
+      .grid { grid-template-columns: 1fr 320px; }
+    }
+
+    article h2 { color: var(--accent); }
+    article p { line-height: 1.6; margin: 10px 0; }
+
+    .card {
+      background: hsl(210, 20%, 22%);
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .label { font-weight: 600; color: var(--accent); }
+    
+    .badges { margin-top: 8px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: hsl(25, 100%, 95%);
+      color: hsl(25, 70%, 35%);
+      font-weight: 600;
+      margin-right: 6px;
+      font-size: 0.85rem;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+
+    /* Silsilah */
+    .silsilah {
+      margin-top: 60px;
+      padding: 30px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+    .silsilah h2 { text-align: center; color: var(--text-color); margin-bottom: 25px; }
+    .tree { text-align: center; }
+    .tree ul { list-style: none; padding-left: 0; }
+    .tree li { margin: 10px 0; position: relative; padding-left: 25px; text-align: left; }
+    .tree li::before {
+      content: ""; position: absolute; left: 10px; top: 0.8em; width: 10px; height: 2px; background: var(--accent);
+    }
+    .tree li::after {
+      content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--accent);
+    }
+    .tree li:last-child::after { height: 0; }
+    .tree span {
+      background: var(--background); padding: 6px 10px;
+      border: 1.5px solid var(--accent); border-radius: 8px;
+      display: inline-block; color: var(--text-color);
+    }
+    .tree .utama {
+      background: var(--accent); font-weight: 700; color: #fff; border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="Andi_Depu.png" alt="Andi Depu" />
+      <div>
+        <h1>Andi Depu (Ibu Agung)</h1>
+        <div class="meta">Pahlawan Nasional • Raja Balanipa ke-52</div>
+        <div class="badges">
+          <span class="badge">Pahlawan Nasional</span>
+          <span class="badge">Srikandi Mandar</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid" aria-labelledby="bio-heading">
+      <article>
+        <h2 id="bio-heading">Ringkasan Biografi</h2>
+        <p>
+          Hajjah Andi Depu Maraddia Balanipa (1907–1985) adalah seorang pahlawan nasional wanita dari Tinambung, Polewali Mandar. Ia merupakan sosok bangsawan yang rela meninggalkan kenyamanan istana untuk memimpin perjuangan rakyat Mandar melawan kembalinya penjajahan Belanda (NICA).
+        </p>
+
+        <h3>Jasa & Peristiwa Penting</h3>
+        <ul>
+          <li>Mendirikan organisasi perjuangan "Kris Muda" (Kebaktian Rahasia Islam Muda) pada tahun 1945 untuk mempertahankan kemerdekaan.</li>
+          <li>Terkenal dengan keberaniannya menghalau pasukan NICA yang hendak menurunkan bendera Merah Putih di halaman istananya di Tinambung.</li>
+          <li>Dinobatkan sebagai Arajang (Raja) Balanipa ke-52, menjadikannya pemimpin wanita pertama di kerajaan tersebut yang memimpin di masa revolusi.</li>
+          <li>Ditangkap dan disiksa oleh Belanda, namun tidak pernah membocorkan rahasia perjuangan rakyat.</li>
+        </ul>
+
+        <h3>Warisan</h3>
+        <p class="card">
+          Andi Depu dianugerahi gelar Pahlawan Nasional pada tahun 2018. Ia dikenang sebagai simbol emansipasi dan keberanian wanita Mandar. Namanya diabadikan pada bandara, rumah sakit, dan jalan-jalan utama di Sulawesi Barat.
+        </p>
+
+        <h3>Referensi singkat</h3>
+        <p>
+          Kisah kepahlawanannya tercatat dalam sejarah perjuangan rakyat Mandar dan menjadi teladan kepemimpinan wanita di masa revolusi fisik.
+        </p>
+      </article>
+
+      <aside>
+        <div class="card">
+          <div class="label">Data singkat</div>
+          <p><strong>Nama:</strong> Andi Depu Maraddia Balanipa</p>
+          <p><strong>Asal:</strong> Tinambung, Polman (Tanah Mandar)</p>
+          <p><strong>Lahir:</strong> Agustus 1907</p>
+          <p><strong>Wafat:</strong> Juni 1985</p>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="card">
+          <div class="label">Tautan berguna</div>
+          <p><a href="https://id.wikipedia.org/wiki/Andi_Depu" target="_blank" rel="noopener">Halaman Wikipedia (ID)</a></p>
+          <p><a href="https://portal.sulbarprov.go.id" target="_blank" rel="noopener">Arsip Prov. Sulbar</a></p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="silsilah">
+      <h2>Latar Belakang Keluarga</h2>
+      <div class="tree">
+        <ul>
+          <li><span>Ayah: Laqju Kanna Idoro (Raja Balanipa ke-50)</span></li>
+          <li><span>Ibu: Samaturu</span></li>
+          <li><span>Latar Belakang: Bangsawan Tinggi Mandar</span></li>
+          <li><span class="utama">Andi Depu (Puang Depu)</span></li>
+          <ul>
+            <li><span>Suami: Andi Baso (Puang Baso)</span></li>
+            <li><span>Anak: Andi Parenrengi</span></li>
+          </ul>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

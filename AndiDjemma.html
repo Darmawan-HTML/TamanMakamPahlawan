@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Andi Djemma — Pahlawan dari Makassar</title>
+  <meta name="description" content="Profil dan silsilah keluarga Andi Djemma, tokoh perjuangan kemerdekaan dari Sulawesi Selatan."/>
+  <style>
+:root {
+      /* Variabel dari index.html */
+      --accent: hsl(25, 85%, 55%);      /* Oranye (Wajib) */
+      --secondary: hsl(210, 30%, 25%);
+      
+      /* Palet Dark Mode */
+      --background: hsl(210, 20%, 12%);
+      --card-bg: hsl(210, 20%, 18%);
+      --text-color: hsl(210, 15%, 90%);
+      --light-text: hsl(210, 10%, 65%);
+      --border-color: rgba(255, 255, 255, 0.08); /* Border halus untuk dark mode */
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      margin: 0;
+      background: var(--background); /* Latar gelap */
+      color: var(--text-color);     /* Teks terang */
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 32px auto;
+      padding: 20px;
+      background: var(--card-bg); /* Kartu gelap */
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-color);
+    }
+
+    header {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    header img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .meta {
+      color: var(--light-text); /* Teks abu-abu terang */
+      margin-top: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr 320px;
+      }
+    }
+
+    article h2 {
+      color: var(--accent); /* Judul artikel jadi Oranye */
+    }
+    
+    article p {
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+
+    .card {
+      /* Dibuat sedikit lebih terang dari background container */
+      background: hsl(210, 20%, 22%); 
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .label {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 20px;
+      color: var(--light-text);
+      font-size: 0.95rem;
+    }
+
+    .badges {
+      margin-top: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: hsl(25, 100%, 95%);
+      color: hsl(25, 70%, 35%);
+      font-weight: 600;
+      margin-right: 6px;
+      font-size: 0.85rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    
+    .silsilah {
+      margin-top: 60px;
+      padding: 30px;
+      background: var(--card-bg); 
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .silsilah h2 {
+      text-align: center;
+      color: var(--text-color); 
+      margin-bottom: 25px;
+    }
+
+    .tree { text-align: center; }
+    .tree ul { list-style: none; padding-left: 0; }
+    .tree li { margin: 10px 0; position: relative; padding-left: 25px; text-align: left; }
+
+    
+    .tree li::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 0.8em;
+      width: 10px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .tree li::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--accent);
+    }
+    .tree li:last-child::after { height: 0; }
+
+    
+    .tree span {
+      background: var(--background); 
+      padding: 6px 10px;
+      border: 1.5px solid var(--accent); 
+      border-radius: 8px;
+      display: inline-block;
+      color: var(--text-color); 
+    }
+
+    
+    .tree .utama {
+      background: var(--accent); 
+      font-weight: 700;
+      color: #fff;
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="AndiDjemma.png" alt="Andi Djemma" />
+      <div>
+        <h1>Andi Djemma</h1>
+        <div class="meta">Tokoh Perjuangan • Asal: Sulawesi Selatan</div>
+        <div class="badges">
+          <span class="badge">Pahlawan Nasional</span>
+          <span class="badge">Pemimpin</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid" aria-labelledby="bio-heading">
+      <article>
+        <h2 id="bio-heading">Ringkasan Biografi</h2>
+        <p>
+          Andi Djemma adalah seorang tokoh penting dalam gerakan perjuangan kemerdekaan di Sulawesi Selatan. Dikenal karena perannya mempersatukan komunitas lokal melawan kekuasaan kolonial dan membantu pembentukan pemerintahan setempat setelah Proklamasi Kemerdekaan.
+        </p>
+
+        <h3>Jasa & Peristiwa Penting</h3>
+        <ul>
+          <li>Memimpin dan mengorganisir perlawanan lokal melawan kekuasaan kolonial di wilayahnya.</li>
+          <li>Berkontribusi pada transisi administratif dan politik pasca-kemerdekaan.</li>
+          <li>Namanya diabadikan pada sejumlah jalan dan monumen sebagai bentuk penghormatan nasional dan daerah.</li>
+        </ul>
+
+        <h3>Peringatan & Warisan</h3>
+        <p class="card">
+          Warisan Andi Djemma terlihat dalam penghormatan nasional — namanya diabadikan di universitas, bandara, dan jalan raya utama di Sulawesi Selatan. Ia diakui sebagai Pahlawan Nasional Indonesia pada 23 Mei 2006.
+        </p>
+
+        <h3>Referensi singkat</h3>
+        <p>
+          Sumber informasi mencakup arsip pemerintah, catatan sejarah perjuangan lokal, serta dokumentasi tentang peranan bangsawan Luwu dalam masa revolusi kemerdekaan Indonesia.
+        </p>
+
+      </article>
+
+      <aside>
+        <div class="card">
+          <div class="label">Data singkat</div>
+          <p><strong>Nama lengkap:</strong> Andi Djemma</p>
+          <p><strong>Lahir:</strong> 15 Januari 1901, Palopo</p>
+          <p><strong>Wafat:</strong> 23 Februari 1965</p>
+          <p><strong>Asal:</strong> Luwu, Sulawesi Selatan</p>
+          <p><strong>Penghargaan:</strong> Pahlawan Nasional (2006)</p>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="card">
+          <div class="label">Tautan berguna</div>
+          <p><a href="https://id.wikipedia.org/wiki/Andi_Djemma" target="_blank" rel="noopener">Halaman Wikipedia (ID)</a></p>
+          <p><a href="https://commons.wikimedia.org/wiki/Category:Andi_Djemma" target="_blank" rel="noopener">Gambar & Arsip</a></p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="silsilah">
+      <h2>Silsilah Keluarga Andi Djemma</h2>
+      <div class="tree">
+        <ul>
+          <li><span>Ayah: Andi Patiware Datu Luwu (Raja Luwu ke-33)</span></li>
+          <li><span>Ibu: Opu Daeng Maraddia</span></li>
+          <li><span>Keturunan bangsawan Kerajaan Luwu, salah satu kerajaan tertua di Sulawesi Selatan</span></li>
+          <li><span class="utama">Andi Djemma (Datu Luwu ke-34, Pahlawan Nasional Indonesia)</span></li>
+          <ul>
+            <li><span>Istri: We Tenri Awaru</span></li>
+            <li><span>Anak-anak:</span>
+              <ul>
+                <li><span>Andi Makkulau (penerus keluarga bangsawan Luwu)</span></li>
+                <li><span>Andi Djemma II (melanjutkan garis keluarga Luwu modern)</span></li>
+                <li><span>Beberapa anak keturunan lain yang menetap di Palopo dan Makassar</span></li>
+              </ul>
+            </li>
+          </ul>
+          <li><span>Keturunan Lanjut:</span>
+            <ul>
+              <li><span>Keluarga keturunan Andi Djemma banyak terlibat dalam pemerintahan daerah dan kebudayaan Luwu masa kini</span></li>
+              <li><span>Beberapa cucunya aktif dalam pelestarian sejarah dan adat Kerajaan Luwu</span></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

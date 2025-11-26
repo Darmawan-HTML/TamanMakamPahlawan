@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Andi Mappanyukki — Pahlawan Nasional</title>
+  <meta name="description" content="Profil Andi Mappanyukki, Raja Bone ke-32, Pahlawan Nasional Indonesia."/>
+  <style>
+ :root {
+      --accent: hsl(25, 85%, 55%);     
+      --secondary: hsl(210, 30%, 25%);
+      
+   
+      --background: hsl(210, 20%, 12%);
+      --card-bg: hsl(210, 20%, 18%);
+      --text-color: hsl(210, 15%, 90%);
+      --light-text: hsl(210, 10%, 65%);
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      margin: 0;
+      background: var(--background); 
+      color: var(--text-color);   
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 32px auto;
+      padding: 20px;
+      background: var(--card-bg); 
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-color);
+    }
+
+    header {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    header img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .meta {
+      color: var(--light-text); 
+      margin-top: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr 320px;
+      }
+    }
+
+    article h2 {
+      color: var(--accent); 
+    }
+    
+    article p {
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+
+    .card {
+      
+      background: hsl(210, 20%, 22%); 
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .label {
+      font-weight: 600;
+      color: var(--accent); 
+    }
+
+    footer {
+      margin-top: 20px;
+      color: var(--light-text);
+      font-size: 0.95rem;
+    }
+
+    .badges {
+      margin-top: 8px;
+    }
+
+
+    .badge {
+      display: inline-block;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: hsl(25, 100%, 95%);
+      color: hsl(25, 70%, 35%);
+      font-weight: 600;
+      margin-right: 6px;
+      font-size: 0.85rem;
+    }
+
+    a {
+      color: var(--accent); 
+      text-decoration: none;
+    }
+
+    .silsilah {
+      margin-top: 60px;
+      padding: 30px;
+      background: var(--card-bg); 
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .silsilah h2 {
+      text-align: center;
+      color: var(--text-color); 
+      margin-bottom: 25px;
+    }
+
+    .tree { text-align: center; }
+    .tree ul { list-style: none; padding-left: 0; }
+    .tree li { margin: 10px 0; position: relative; padding-left: 25px; text-align: left; }
+
+    .tree li::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 0.8em;
+      width: 10px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .tree li::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--accent);
+    }
+    .tree li:last-child::after { height: 0; }
+
+   
+    .tree span {
+      background: var(--background); 
+      padding: 6px 10px;
+      border: 1.5px solid var(--accent); 
+      border-radius: 8px;
+      display: inline-block;
+      color: var(--text-color);
+    }
+
+    .tree .utama {
+      background: var(--accent);
+      font-weight: 700;
+      color: #fff; 
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="mappanyukki.png" alt="Andi Mappanyukki" />
+      <div>
+        <h1>Andi Mappanyukki</h1>
+        <div class="meta">Raja Bone & Pejuang • Lahir: 1885 • Wafat: 1967</div>
+        <div class="badges">
+          <span class="badge">Pahlawan Nasional</span>
+          <span class="badge">Raja Bone ke-32</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid" aria-labelledby="bio-heading">
+      <article>
+        <h2 id="bio-heading">Ringkasan Biografi</h2>
+        <p>
+          Andi Mappanyukki (lahir 1885) adalah seorang tokoh pejuang dan bangsawan tertinggi di Sulawesi Selatan. Ia adalah putra dari Raja Gowa ke-34. Pada tahun 1931, ia diangkat menjadi Raja Bone ke-32 dengan gelar Sultan Ibrahim.
+        </p>
+
+        <h3>Jasa & Peristiwa Penting</h3>
+        <ul>
+          <li>Sejak usia 20 tahun, ia telah ikut berperang mengusir kolonial Belanda.</li>
+          <li>Terkenal karena menolak bekerja sama dengan Belanda, yang menyebabkannya diasingkan selama 3,5 tahun di Ratenpao, Toraja.</li>
+          <li>Memimpin raja-raja di Sulawesi Selatan untuk bersatu dan bergabung dengan Negara Kesatuan Republik Indonesia (NKRI) pada tahun 1950.</li>
+          <li>Dianugerahi gelar Pahlawan Nasional pada 5 November 2004 (Keppres No. 089/TK/2004).</li>
+        </ul>
+
+        <h3>Makam & Lokasi</h3>
+        <p class="card">
+          Andi Mappanyukki wafat pada 18 April 1967. Ia dimakamkan di Taman Makam Pahlawan Panaikang, Makassar.
+        </p>
+      </article>
+
+      <aside>
+        <div class="card">
+          <div class="label">Data singkat</div>
+          <p><strong>Nama:</strong> Andi Mappanyukki Sultan Ibrahim</p>
+          <p><strong>Lahir:</strong> 1885</p>
+          <p><strong>Wafat:</strong> 18 April 1967 (Makassar)</p>
+          <p><strong>Status:</strong> Pahlawan Nasional, Raja Bone ke-32</p>
+        </div>
+        <div style="height:14px"></div>
+        <div class="card">
+          <div class="label">Tautan berguna</div>
+          <p><a href="https://id.wikipedia.org/wiki/Andi_Mappanyukki" target="_blank" rel="noopener">Halaman Wikipedia (ID)</a></p>
+        </div>
+      </aside>
+    </section>
+
+    </div>
+</body>
+</html>
