@@ -1,1267 +1,432 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E-Book Pahlawan Makassar</title>
-  <style>
-    :root {
-      --primary: hsl(25, 85%, 55%);
-      --background: hsl(210, 20%, 12%);
-      --card-bg: hsl(210, 20%, 18%);
-      --text-color: hsl(210, 15%, 90%);
-      --light-text: hsl(210, 10%, 65%);
-    }
+<meta charset="UTF-8">
+<title>Ebook Pahlawan Makassar</title>
 
-    body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-      background: var(--background);
-      color: var(--text-color);
-      line-height: 1.6;
-      margin: 0;
-      padding: 0;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-    .container {
-      max-width: 900px;
-      margin: 20px auto;
-      background: var(--card-bg);
-      border-radius: 12px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-      border: 1px solid rgba(255,255,255,0.05);
-    }
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
-    .ebook-content {
-      padding: 20px 40px 40px 40px;
-    }
+<script src="turn.min.js"></script>
 
-    .ebook-content > h1 {
-      text-align: center;
-      color: var(--primary);
-      font-size: 2.2rem;
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 15px;
-      margin-bottom: 10px;
-    }
-    
-    .ebook-content > p.subtitle {
-      text-align: center;
-      color: var(--light-text);
-      font-size: 1.1rem;
-      margin-top: 0;
-      margin-bottom: 40px;
-    }
+<style>
+  body {
+    font-family: 'Lato', sans-serif;
+    margin: 0;
+    background-color: #333; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden; 
+  }
 
-    /* Divider per Blok */
-    .block-title {
-        background: rgba(255,255,255,0.05);
-        color: var(--primary);
-        padding: 15px 20px;
-        margin: 50px 0 30px 0;
-        border-left: 5px solid var(--primary);
-        font-size: 1.6rem;
-        font-weight: bold;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
+  #ebook {
+    box-shadow: 0 0 30px rgba(0,0,0,0.6);
+    background-color: #fff;
+  }
 
-    .ebook-chapter {
-      margin-bottom: 40px;
-      padding-bottom: 40px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    
-    .ebook-chapter:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-    }
-    
-    .ebook-chapter::after {
-      content: "";
-      display: table;
-      clear: both;
-    }
+  #ebook .page, #ebook .hard, #ebook .text-page {
+    background: #fff;
+    overflow: hidden; 
+  }
 
-    .ebook-chapter img, .img-placeholder {
-      width: 160px;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.1);
-      float: left;
-      margin-right: 25px;
-      margin-bottom: 10px;
-      opacity: 0.9;
-      object-position: top;
-    }
+  /* Style untuk Halaman Gambar Full */
+  #ebook .page img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    object-position: top;
+  }
+  
+  /* Style untuk Cover (Hard Cover) */
+  #ebook .hard {
+     background-color: #f8f8f8;
+     box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+     border: 1px solid #eee;
+  }
+  
+  .cover-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    padding: 40px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  }
 
-    /* Placeholder jika tidak ada gambar */
-    .img-placeholder {
-        background: linear-gradient(135deg, #2c3e50, #4ca1af);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 3rem;
-        font-weight: bold;
-        color: rgba(255,255,255,0.2);
-        text-shadow: none;
-    }
+  .cover-content h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 36px;
+    color: #2c3e50;
+    font-weight: 900;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  
+  .cover-content p {
+    font-size: 16px;
+    color: #7f8c8d;
+  }
 
-    .ebook-chapter h2 {
-      font-size: 1.8rem;
-      color: var(--primary);
-      margin-top: 0;
-      margin-bottom: 5px;
-    }
+  /* Style untuk Halaman Teks */
+  .text-page {
+    padding: 40px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-family: 'Merriweather', serif;
+    font-size: 14px;
+    line-height: 1.6; 
+    color: #444;
+    text-align: justify;
+  }
 
-    .ebook-chapter .meta {
-      color: var(--light-text);
-      font-size: 1.1rem;
-      margin-top: 0;
-      margin-bottom: 20px;
-      font-weight: 600;
-    }
-    
-    .ebook-chapter h3 {
-        color: var(--text-color);
-        font-size: 1.3rem;
-        margin-top: 25px;
-        margin-bottom: 10px;
-    }
-    
-    .ebook-chapter p {
-        color: var(--text-color);
-        text-align: justify;
-    }
-    
-    .ebook-chapter .data-singkat {
-        background: var(--background);
-        border: 1px solid rgba(255,255,255,0.05);
-        border-left: 4px solid var(--primary);
-        padding: 15px 20px;
-        border-radius: 8px;
-        margin-top: 20px;
-        font-size: 0.95rem;
-    }
-    
-    .ebook-chapter .data-singkat p {
-        margin: 5px 0;
-    }
+  .text-page h3 {
+    font-family: 'Lato', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #d35400; /* Warna Oranye Sesuai Tema */
+    border-bottom: 2px solid #d35400;
+    padding-bottom: 10px;
+    text-align: left;
+  }
 
-    @media print {
-      body { background: #fff; color: #000; }
-      :root { --primary: hsl(25, 85%, 55%); --background: #fff; --card-bg: #fff; --text-color: #111; --light-text: #555; }
-      .container { box-shadow: none; border: none; margin: 0; max-width: 100%; }
-      .ebook-chapter { page-break-inside: avoid; }
-      .img-placeholder { border: 1px solid #ccc; background: #eee; color: #999; }
-    }
-    
-    @media (max-width: 600px) {
-        .ebook-chapter img, .img-placeholder { float: none; width: 100%; height: 200px; margin-bottom: 20px; margin-right: 0;}
-    }
-  </style>
+  .text-page p {
+    margin-bottom: 15px;
+  }
+  
+  .text-page ul {
+    padding-left: 20px;
+    margin: 0;
+  }
+  
+  .text-page li {
+    margin-bottom: 8px;
+  }
+
+  /* Style Khusus Halaman Daftar (List Panjang) */
+  .list-page {
+    align-items: flex-start; /* Align top */
+    justify-content: flex-start;
+    overflow-y: auto; /* Scroll jika terlalu panjang di layar kecil */
+  }
+
+  .list-page h4 {
+    font-family: 'Lato', sans-serif;
+    font-size: 18px;
+    color: #2c3e50;
+    margin: 20px 0 10px 0;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 5px;
+  }
+
+  .list-item {
+    font-size: 12px;
+    border-bottom: 1px solid #eee;
+    padding: 5px 0;
+    font-family: 'Lato', sans-serif;
+  }
+  
+  .list-item strong { color: #d35400; }
+
+  /* Navigasi Bawah */
+  .nav {
+    margin-top: 20px;
+    z-index: 100;
+  }
+  .nav button {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.5);
+    font-size: 16px;
+    padding: 10px 25px;
+    cursor: pointer;
+    margin: 0 10px;
+    border-radius: 30px;
+    font-family: 'Lato', sans-serif; 
+    transition: background 0.3s;
+  }
+  .nav button:hover {
+    background: rgba(255,255,255,0.5);
+    color: #000;
+  }
+
+</style>
 </head>
 <body>
 
-  <div class="container">
-    <div class="ebook-content">
-      <h1>Ensiklopedia Pahlawan</h1>
-      <p class="subtitle">Tokoh Pahlawan Nasional & Daftar Pahlawan TMP Panaikang</p>
-
-      <div class="block-title">Tokoh Pahlawan Nasional</div>
-
-      <article class="ebook-chapter">
-        <img src="mappanyukki.png" alt="Andi Mappanyukki" onerror="this.style.display='none'" />
-        <h2>Andi Mappanyukki</h2>
-        <div class="meta">Raja Bone ke-32 • Pahlawan Nasional</div>
-        <h3>Ringkasan Biografi</h3>
-        <p>Andi Mappanyukki (Sultan Ibrahim) adalah Raja Bone ke-32 yang gigih melawan kolonial Belanda. Ia pernah diasingkan karena menolak bekerja sama dengan penjajah dan berperan besar dalam memimpin raja-raja Sulawesi Selatan bergabung dengan NKRI.</p>
-        <div class="data-singkat">
-          <p><strong>Lahir:</strong> 1885</p>
-          <p><strong>Wafat:</strong> 18 April 1967 (Makassar)</p>
-          <p><strong>Makam:</strong> TMP Panaikang, Makassar</p>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <img src="AndiDjemma.png" alt="Andi Djemma" onerror="this.style.display='none'" />
-        <h2>Andi Djemma</h2>
-        <div class="meta">Datu Luwu • Pahlawan Nasional</div>
-        <h3>Ringkasan Biografi</h3>
-        <p>Andi Djemma adalah Datu Luwu yang memimpin Perlawanan Semesta Rakyat Luwu pada 23 Januari 1946. Beliau dengan tegas menyatakan Kerajaan Luwu adalah bagian dari Republik Indonesia segera setelah proklamasi kemerdekaan.</p>
-        <div class="data-singkat">
-          <p><strong>Lahir:</strong> 15 Januari 1901 (Palopo)</p>
-          <p><strong>Wafat:</strong> 23 Februari 1965</p>
-          <p><strong>Makam:</strong> TMP Panaikang (Dipindahkan ke Palopo)</p>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <img src="Wolter_Mongisidi.png" alt="Robert Wolter Mongisidi" onerror="this.style.display='none'" />
-        <h2>Robert Wolter Mongisidi</h2>
-        <div class="meta">Pemimpin LAPRIS • Pahlawan Nasional</div>
-        <h3>Ringkasan Biografi</h3>
-        <p>Robert Wolter Mongisidi adalah tokoh pemuda yang memimpin Laskar Pemberontak Rakyat Indonesia Sulawesi (LAPRIS). Dikenal dengan keberaniannya melakukan serangan gerilya di Makassar. Ia dieksekusi mati oleh Belanda di usia 24 tahun.</p>
-        <div class="data-singkat">
-          <p><strong>Lahir:</strong> 14 Februari 1925</p>
-          <p><strong>Wafat:</strong> 05 September 1949 (Dieksekusi)</p>
-          <p><strong>Motto:</strong> Setia Hingga Akhir</p>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <img src="Andi_Depu.png" alt="Andi Depu" onerror="this.style.display='none'" />
-        <h2>Andi Depu (Ibu Agung)</h2>
-        <div class="meta">Raja Balanipa ke-52 • Pahlawan Nasional</div>
-        <h3>Ringkasan Biografi</h3>
-        <p>Hajjah Andi Depu Maraddia Balanipa adalah Srikandi dari Tanah Mandar. Ia berani meninggalkan istana untuk memimpin perjuangan rakyat melawan NICA dan mendirikan laskar "Kris Muda".</p>
-        <div class="data-singkat">
-          <p><strong>Lahir:</strong> Agustus 1907</p>
-          <p><strong>Wafat:</strong> Juni 1985</p>
-          <p><strong>Gelar:</strong> Pahlawan Nasional (2018)</p>
-        </div>
-      </article>
-
-      <div class="block-title">Blok I</div>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SH</div>
-        <div class="chapter-content">
-          <h2>Hj. Sri Hamdiking</h2>
-          <div class="meta">Blok I - No. 1</div>
-          <p>Sersan Mayor Veteran Pejuang RI Golongan A.</p>
-          <div class="data-singkat"><p><strong>Lahir:</strong> 27 Maret 1924</p><p><strong>Wafat:</strong> 09 April 2009</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MT</div>
-        <div class="chapter-content">
-          <h2>Muh. Taiyeb</h2>
-          <div class="meta">Blok I - No. 2</div>
-          <p>Peltu Purnawirawan Polri, Veteran PKRI Golongan A.</p>
-          <div class="data-singkat"><p><strong>NRP:</strong> 263598</p><p><strong>Wafat:</strong> 27 April 2009</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HN</div>
-        <div class="chapter-content">
-          <h2>H. Nurdin</h2>
-          <div class="meta">Blok I - No. 3</div>
-          <p>Lettu Purnawirawan, Veteran Golongan B.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 01 Juni 2009</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AA</div>
-        <div class="chapter-content">
-          <h2>H. Andi Abd. Rachman</h2>
-          <div class="meta">Blok I - No. 4</div>
-          <p>Peltu Purnawirawan, Bati Intel Kodim 1408/BS.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 25 Juni 2009</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MD</div>
-        <div class="chapter-content">
-          <h2>Hj. Maryanti Djafar</h2>
-          <div class="meta">Blok I - No. 5</div>
-          <p>Serma Purnawirawan, Veteran PKRI Golongan B.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 07 Juli 2009</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">JL</div>
-        <div class="chapter-content">
-          <h2>H. M. Jasin Limpo</h2>
-          <div class="meta">Blok I - No. 6</div>
-          <p>Kolonel Purnawirawan Kodam XIV Hasanuddin, Tokoh Masyarakat.</p>
-          <div class="data-singkat"><p><strong>Lahir:</strong> 17 April 1924</p><p><strong>Wafat:</strong> 04 Agustus 2009</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AH</div>
-        <div class="chapter-content">
-          <h2>Abd. Halim</h2>
-          <div class="meta">Blok I - No. 7</div>
-          <p>Mayor Purnawirawan Kowilhan III, Veteran Golongan A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 08 November 2009</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SH</div>
-        <div class="chapter-content">
-          <h2>Soewito Hadisoemarto</h2>
-          <div class="meta">Blok I - No. 8</div>
-          <p>Mayor Purnawirawan Kudam VII/WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 26 Desember 2009</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HM</div>
-        <div class="chapter-content">
-          <h2>H. M. A Hasanuddin</h2>
-          <div class="meta">Blok I - No. 9</div>
-          <p>Kapten Purnawirawan TNI AD, Veteran PKRI.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 29 Desember 2009</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HR</div>
-        <div class="chapter-content">
-          <h2>H. Ramli Martabat</h2>
-          <div class="meta">Blok I - No. 10</div>
-          <p>Pelda Purnawirawan.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 26 Januari 2011</p></div>
-        </div>
-      </article>
-
-      <div class="block-title">Blok J</div>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">LS</div>
-        <div class="chapter-content">
-          <h2>Luter Sima</h2>
-          <div class="meta">Blok J - No. 1</div>
-          <p>Prada Brimkie 35 POE, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 03 Oktober 1967</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">YM</div>
-        <div class="chapter-content">
-          <h2>Yusuf Mohon</h2>
-          <div class="meta">Blok J - No. 2</div>
-          <p>Pelda Yonarmed 6175, Tewas dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Tewas:</strong> 06 Juni 1975</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">EM</div>
-        <div class="chapter-content">
-          <h2>Empulembang</h2>
-          <div class="meta">Blok J - No. 3</div>
-          <p>Bratu Purnawirawan Komtabes UP, Tewas dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Tewas:</strong> 28 Oktober 1978</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MU</div>
-        <div class="chapter-content">
-          <h2>Mezak Urath</h2>
-          <div class="meta">Blok J - No. 4</div>
-          <p>Peltu Purnawirawan Kesdam VII WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 04 Januari 1979</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">CT</div>
-        <div class="chapter-content">
-          <h2>Christian Toisutta</h2>
-          <div class="meta">Blok J - No. 5</div>
-          <p>Letkol Purnawirawan Dam XIV/HN.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 07 April 1980</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">YN</div>
-        <div class="chapter-content">
-          <h2>Yulius Ngengkang</h2>
-          <div class="meta">Blok J - No. 6</div>
-          <p>Prada Purnawirawan Yonif Linud 700.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 18 September 1980</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">WG</div>
-        <div class="chapter-content">
-          <h2>Wagiran</h2>
-          <div class="meta">Blok J - No. 7</div>
-          <p>Peltu Purnawirawan TNI AU Skadron Udara 5.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 23 November 1985</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AH</div>
-        <div class="chapter-content">
-          <h2>A. H. Hutagalung</h2>
-          <div class="meta">Blok J - No. 8</div>
-          <p>Peltu Purnawirawan Bati Kodam VII/WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 24 Januari 1986</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">PT</div>
-        <div class="chapter-content">
-          <h2>Petrus Tarupay</h2>
-          <div class="meta">Blok J - No. 9</div>
-          <p>Mayor Purnawirawan Dam VII Wirabuana, Veteran PKRI.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 11 Juni 1987</p></div>
-        </div>
-      </article>
-
-      <div class="block-title">Blok P</div>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HB</div>
-        <div class="chapter-content">
-          <h2>H. Bachtiar (Karaeng Leo)</h2>
-          <div class="meta">Blok P - No. 1</div>
-          <p>Brigjen TNI Purn, Veteran Pejuang Kemerdekaan Gol. A.</p>
-          <div class="data-singkat"><p><strong>Lahir:</strong> 18 Agustus 1930</p><p><strong>Wafat:</strong> 27 Juli 2021</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SP</div>
-        <div class="chapter-content">
-          <h2>Saiman Pombala</h2>
-          <div class="meta">Blok P - No. 2</div>
-          <p>Mayor Purn, Ketua DPC LVRI Kota Makassar.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 29 Juli 2021</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MA</div>
-        <div class="chapter-content">
-          <h2>Muhammad Alim</h2>
-          <div class="meta">Blok P - No. 3</div>
-          <p>Hakim Konstitusi RI Periode 2008-2015.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 18 Agustus 2021</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HL</div>
-        <div class="chapter-content">
-          <h2>H. Liwang</h2>
-          <div class="meta">Blok P - No. 4</div>
-          <p>Veteran Pembela Kemerdekaan RI Gol. E.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 15 November 2021</p></div>
-        </div>
-      </article>
-
-      <div class="block-title">Blok O</div>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HY</div>
-        <div class="chapter-content">
-          <h2>H. Yosfiah</h2>
-          <div class="meta">Blok O - No. 1</div>
-          <p>Mayor dari Kodam VII Wirabuana.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 11 November 2001</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SS</div>
-        <div class="chapter-content">
-          <h2>Slamet S. BC</h2>
-          <div class="meta">Blok O - No. 2</div>
-          <p>Mayor dari Kodam VII/WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 21 November 2001</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AL</div>
-        <div class="chapter-content">
-          <h2>Alwin</h2>
-          <div class="meta">Blok O - No. 3</div>
-          <p>Praka dari Yonif Linud 700, gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 22 November 2001</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SM</div>
-        <div class="chapter-content">
-          <h2>Samsir</h2>
-          <div class="meta">Blok O - No. 4</div>
-          <p>Prada dari Yon Lidup 700, gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 21 November 2001</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HA</div>
-        <div class="chapter-content">
-          <h2>H. Arifin Dg Sarro</h2>
-          <div class="meta">Blok O - No. 5</div>
-          <p>Mayor dari Kodam VII WRB, Veteran Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 26 November 2001</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HS</div>
-        <div class="chapter-content">
-          <h2>H. Abd. Syahban. N</h2>
-          <div class="meta">Blok O - No. 6</div>
-          <p>Kapten dari Kodam VII/WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 18 Desember 2001</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SO</div>
-        <div class="chapter-content">
-          <h2>Soemarjo</h2>
-          <div class="meta">Blok O - No. 7</div>
-          <p>Mayor dari Bekang Dam VII/WRB, Veteran Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 18 Januari 2002</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HA</div>
-        <div class="chapter-content">
-          <h2>H. A. Syamsul Arief</h2>
-          <div class="meta">Blok O - No. 8</div>
-          <p>Letkol Purn TNI, Veteran PKRI Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 05 Februari 2002</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SZ</div>
-        <div class="chapter-content">
-          <h2>Hj. Siti Zam Manhattan</h2>
-          <div class="meta">Blok O - No. 9</div>
-          <p>Lettu Purn TNI AL, Veteran Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 11 Februari 2002</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AH</div>
-        <div class="chapter-content">
-          <h2>Abd. Hadi Latief</h2>
-          <div class="meta">Blok O - No. 10</div>
-          <p>Peltu Purn dari Pom Dam VII WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 14 Februari 2002</p></div>
-        </div>
-      </article>
-
-      <div class="block-title">Blok A</div>
-
-      <article class="ebook-chapter">
-        <img src="pettarani.png" alt="Andi Pangerang Petta Rani" onerror="this.style.display='none'"/>
-        <h2>Andi Pangerang Petta Rani</h2>
-        <div class="meta">Blok A - No. 1</div>
-        <p>Gubernur Sulawesi Ke IV. Tokoh nasional yang sangat dihormati di Sulawesi Selatan.</p>
-        <div class="data-singkat"><p><strong>Lahir:</strong> 14 Mei 1903</p><p><strong>Wafat:</strong> 12 Agustus 1975</p></div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AS</div>
-        <div class="chapter-content">
-          <h2>Abdullah Saleh Tompo</h2>
-          <div class="meta">Blok A - No. 2</div>
-          <p>Wkd. Kmd. Keris / Sekretaris I Lipang Bajeng.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 08 Agustus 1946</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HM</div>
-        <div class="chapter-content">
-          <h2>H. Muharram Djaya</h2>
-          <div class="meta">Blok A - No. 3</div>
-          <p>Letkol Purn, Veteran PKRI.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 16 September 2003</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HH</div>
-        <div class="chapter-content">
-          <h2>H. Hasan Basri</h2>
-          <div class="meta">Blok A - No. 4</div>
-          <p>Mayor dari PHB Hubdam VII/WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 14 Januari 2004</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MY</div>
-        <div class="chapter-content">
-          <h2>Moh Yusuf SB</h2>
-          <div class="meta">Blok A - No. 5</div>
-          <p>Pejuang yang gugur dalam tugas pada tahun 1967.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 12 Juli 1967</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HA</div>
-        <div class="chapter-content">
-          <h2>H. Ady Mangilep</h2>
-          <div class="meta">Blok A - No. 6</div>
-          <p>Kolonel Inf TNI AD, Veteran Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 28 September 2003</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HA</div>
-        <div class="chapter-content">
-          <h2>H. Arsyad M</h2>
-          <div class="meta">Blok A - No. 7</div>
-          <p>Kapten dari P.K. 1403 PLP, Veteran Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 03 Januari 2004</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HD</div>
-        <div class="chapter-content">
-          <h2>Hardiyono</h2>
-          <div class="meta">Blok A - No. 8</div>
-          <p>Mayor Purn, P VII WRB, Veteran Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 07 Januari 2004</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HI</div>
-        <div class="chapter-content">
-          <h2>H. Ince Achmad Saleh Dg. Tompo</h2>
-          <div class="meta">Blok A - No. 9</div>
-          <p>Residen Sulselra.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 04 September 1961</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HR</div>
-        <div class="chapter-content">
-          <h2>H. M. Riri Amin Daud</h2>
-          <div class="meta">Blok A - No. 10</div>
-          <p>Letkol Purn, Veteran PKRI Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 03 Juni 2004</p></div>
-        </div>
-      </article>
-
-      <div class="block-title">Blok C</div>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HD</div>
-        <div class="chapter-content">
-          <h2>Hadi</h2>
-          <div class="meta">Blok C - No. 1</div>
-          <p>Prds Bn. Inf. 708, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 17 Maret 1956</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">DJ</div>
-        <div class="chapter-content">
-          <h2>Djabir</h2>
-          <div class="meta">Blok C - No. 2</div>
-          <p>Prdd BN. 704, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 22 Desember 1955</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AN</div>
-        <div class="chapter-content">
-          <h2>Aning</h2>
-          <div class="meta">Blok C - No. 3</div>
-          <p>Prds Bn. 15, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 13 November 1950</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MP</div>
-        <div class="chapter-content">
-          <h2>Mappanganro</h2>
-          <div class="meta">Blok C - No. 4</div>
-          <p>Pratu PHB Hubdam VII/WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 13 Januari 1955</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <img src="emmy.png" alt="Emmy Saelan" onerror="this.style.display='none'"/>
-        <h2>Emmy Saelan</h2>
-        <div class="meta">Blok C - No. 5</div>
-        <p>Komandan LAPRIS bagian medis/tempur. Pahlawan wanita yang gugur di Kassi-Kassi.</p>
-        <div class="data-singkat"><p><strong>Gugur:</strong> 24 Januari 1947</p></div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">UD</div>
-        <div class="chapter-content">
-          <h2>U. Djafar</h2>
-          <div class="meta">Blok C - No. 6</div>
-          <p>Kapten Komandan KMKG, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 06 Agustus 1950</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SP</div>
-        <div class="chapter-content">
-          <h2>Suparman</h2>
-          <div class="meta">Blok C - No. 7</div>
-          <p>Prds Bn. Sili. W, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 16 November 1950</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SD</div>
-        <div class="chapter-content">
-          <h2>Sudarjo</h2>
-          <div class="meta">Blok C - No. 8</div>
-          <p>Prds Bn. 3 Mei, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 13 November 1950</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SK</div>
-        <div class="chapter-content">
-          <h2>Sukarno</h2>
-          <div class="meta">Blok C - No. 9</div>
-          <p>Sersan Bn. 26, Meninggal dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Meninggal:</strong> 19 November 1950</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MC</div>
-        <div class="chapter-content">
-          <h2>Machmud</h2>
-          <div class="meta">Blok C - No. 10</div>
-          <p>Prdd Bn. 716, Meninggal dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Meninggal:</strong> 22 November 1950</p></div>
-        </div>
-      </article>
-
-      <div class="block-title">Blok B</div>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SJ</div>
-        <div class="chapter-content">
-          <h2>Soekijem</h2>
-          <div class="meta">Blok B - No. 1</div>
-          <p>Prds Bn Inf. 505, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 12 Juni 1956</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SR</div>
-        <div class="chapter-content">
-          <h2>Sinrang</h2>
-          <div class="meta">Blok B - No. 2</div>
-          <p>Kopral Bn. Inf. 704, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 03 April 1957</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">DJ</div>
-        <div class="chapter-content">
-          <h2>Djohan</h2>
-          <div class="meta">Blok B - No. 3</div>
-          <p>Kopda Yonif 718, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 22 Desember 1957</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">LD</div>
-        <div class="chapter-content">
-          <h2>Ladjaga</h2>
-          <div class="meta">Blok B - No. 4</div>
-          <p>Prds Bn Inf 716, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 26 Februari 1958</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">BC</div>
-        <div class="chapter-content">
-          <h2>Bachtiar</h2>
-          <div class="meta">Blok B - No. 5</div>
-          <p>Pratu Yonif BS 1, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 23 Maret 1959</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MA</div>
-        <div class="chapter-content">
-          <h2>M. Amin</h2>
-          <div class="meta">Blok B - No. 6</div>
-          <p>Prajurit L.T.P.R. KDM SST, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 27 Januari 1958</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SP</div>
-        <div class="chapter-content">
-          <h2>Soepardi</h2>
-          <div class="meta">Blok B - No. 7</div>
-          <p>Klasi ALRI KKO, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 22 November 1956</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AM</div>
-        <div class="chapter-content">
-          <h2>Abd. Muin</h2>
-          <div class="meta">Blok B - No. 8</div>
-          <p>Lts. Bs. Bn. 704, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 13 Juni 1958</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SN</div>
-        <div class="chapter-content">
-          <h2>Sinring</h2>
-          <div class="meta">Blok B - No. 9</div>
-          <p>Sersan Bn. Inf. 718, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 23 Desember 1957</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SO</div>
-        <div class="chapter-content">
-          <h2>Soerat</h2>
-          <div class="meta">Blok B - No. 10</div>
-          <p>Prds Bn. Inf. 505, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 12 Juni 1956</p></div>
-        </div>
-      </article>
-
-      <div class="block-title">Blok L</div>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">LP</div>
-        <div class="chapter-content">
-          <h2>Lanto Dg Pasewang</h2>
-          <div class="meta">Blok L - No. 1</div>
-          <p>Pensiun Gubernur Prop Sul Sel.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 05 Maret 1959</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">BD</div>
-        <div class="chapter-content">
-          <h2>Badau</h2>
-          <div class="meta">Blok L - No. 2</div>
-          <p>Pelda Purn Rindam XIV Hasanuddin.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 02 Maret 1967</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AD</div>
-        <div class="chapter-content">
-          <h2>A. Djamaluddin S</h2>
-          <div class="meta">Blok L - No. 3</div>
-          <p>PLT DET SUB TT VII, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 27 Desember 1955</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HD</div>
-        <div class="chapter-content">
-          <h2>Husain Donri</h2>
-          <div class="meta">Blok L - No. 4</div>
-          <p>Praka Yonif 004, Gugur dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Gugur:</strong> 09 Juli 1963</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">RB</div>
-        <div class="chapter-content">
-          <h2>Roy Barsono</h2>
-          <div class="meta">Blok L - No. 5</div>
-          <p>Pelda CPM Dam XIV/HN, Tewas dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Tewas:</strong> 23 Mei 1961</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">WS</div>
-        <div class="chapter-content">
-          <h2>Wisnu</h2>
-          <div class="meta">Blok L - No. 6</div>
-          <p>Lettu Skodam XIV/HN, Tewas dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Tewas:</strong> 23 Mei 1961</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MB</div>
-        <div class="chapter-content">
-          <h2>M. Bonto</h2>
-          <div class="meta">Blok L - No. 7</div>
-          <p>Sertu Hubdam VII/WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 26 Januari 1990</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SN</div>
-        <div class="chapter-content">
-          <h2>Soenarto</h2>
-          <div class="meta">Blok L - No. 8</div>
-          <p>Koptu Pomdam XIV/HN.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 19 Desember 1974</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SM</div>
-        <div class="chapter-content">
-          <h2>S. Muchtar Arfah</h2>
-          <div class="meta">Blok L - No. 9</div>
-          <p>Kapten Purn Kodim 1409, Tewas dalam tugas.</p>
-          <div class="data-singkat"><p><strong>Tewas:</strong> 27 Juni 1973</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">UB</div>
-        <div class="chapter-content">
-          <h2>Usman Bachtiar</h2>
-          <div class="meta">Blok L - No. 10</div>
-          <p>Kapten Purn Ajendam VII.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 20 Agustus 1992</p></div>
-        </div>
-      </article>
-
-      <div class="block-title">Blok M</div>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">RA</div>
-        <div class="chapter-content">
-          <h2>R. Agus Suparmanto</h2>
-          <div class="meta">Blok M - No. 1</div>
-          <p>Letda Purn, Veteran Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 25 September 1994</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AD</div>
-        <div class="chapter-content">
-          <h2>A. Djunaid</h2>
-          <div class="meta">Blok M - No. 2</div>
-          <p>Mayor Inf Skodam VII WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 05 Januari 1993</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MI</div>
-        <div class="chapter-content">
-          <h2>M. Ishak Tartar</h2>
-          <div class="meta">Blok M - No. 3</div>
-          <p>Kapten Purn, Veteran PKRI Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 29 Januari 1993</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MK</div>
-        <div class="chapter-content">
-          <h2>Mangkau</h2>
-          <div class="meta">Blok M - No. 4</div>
-          <p>Mayor Purn, Veteran PKRI Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 16 Juni 1993</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SR</div>
-        <div class="chapter-content">
-          <h2>Sultan Dg. Radja</h2>
-          <div class="meta">Blok M - No. 5</div>
-          <p>Mayor Purn, Veteran PKRI Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 30 Desember 1992</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MR</div>
-        <div class="chapter-content">
-          <h2>M. Ridha Dg. Maelo</h2>
-          <div class="meta">Blok M - No. 6</div>
-          <p>PNS Gol. IIIC.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 27 Februari 1993</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MS</div>
-        <div class="chapter-content">
-          <h2>M. Sunusi Saiye</h2>
-          <div class="meta">Blok M - No. 7</div>
-          <p>Mayor Purn Ajendam VII WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 29 Juni 1993</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">NS</div>
-        <div class="chapter-content">
-          <h2>Nurdin M. Said</h2>
-          <div class="meta">Blok M - No. 8</div>
-          <p>Kapten Purn, Veteran PKRI Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 19 Januari 1993</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HB</div>
-        <div class="chapter-content">
-          <h2>Hasan Basri Soeid</h2>
-          <div class="meta">Blok M - No. 9</div>
-          <p>Mayor Purn, Veteran PKRI Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 11 Februari 1993</p></div>
-        </div>
-      </article>
-
-      <div class="block-title">Blok N</div>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AS</div>
-        <div class="chapter-content">
-          <h2>H. Andi Muh. Amin Syam</h2>
-          <div class="meta">Blok N - No. 1</div>
-          <p>Mayjen TNI (Purn), Gubernur Sulsel.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 01 September 2023</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AR</div>
-        <div class="chapter-content">
-          <h2>Dra. Hj. Aida Tallu Rahim</h2>
-          <div class="meta">Blok N - No. 2</div>
-          <p>Ex-DPR/MPR, Veteran.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 12 Januari 2000</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">BG</div>
-        <div class="chapter-content">
-          <h2>Baco Gassing</h2>
-          <div class="meta">Blok N - No. 3</div>
-          <p>Sertu Hubdam VII/WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 14 Januari 2004</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SO</div>
-        <div class="chapter-content">
-          <h2>Soeyono</h2>
-          <div class="meta">Blok N - No. 4</div>
-          <p>Mayor Purn Sdam VII/WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 31 Maret 2000</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AD</div>
-        <div class="chapter-content">
-          <h2>Ahmad Diponegoro</h2>
-          <div class="meta">Blok N - No. 5</div>
-          <p>Lettu Purn Dam VII/WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 01 April 2000</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">US</div>
-        <div class="chapter-content">
-          <h2>H. Umar Said Suraatmadja</h2>
-          <div class="meta">Blok N - No. 6</div>
-          <p>Brigjen Purn, Veteran Gel. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 22 Juni 1999</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MY</div>
-        <div class="chapter-content">
-          <h2>H. Moch Yusuf, SH</h2>
-          <div class="meta">Blok N - No. 7</div>
-          <p>Letkol Purn KWLH III.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 10 November 1997</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">RN</div>
-        <div class="chapter-content">
-          <h2>H. Raden Noorjatno</h2>
-          <div class="meta">Blok N - No. 8</div>
-          <p>Lettu Purn Kodam VII WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 17 Mei 1998</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AS</div>
-        <div class="chapter-content">
-          <h2>Atiek Soetedja</h2>
-          <div class="meta">Blok N - No. 9</div>
-          <p>Kolonel Inf Purn Kodam VII WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 29 April 1998</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MB</div>
-        <div class="chapter-content">
-          <h2>Mappaseling Betta</h2>
-          <div class="meta">Blok N - No. 10</div>
-          <p>Letkol Inf Purn.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 21 Desember 1999</p></div>
-        </div>
-      </article>
-
-      <div class="block-title">Blok K</div>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MI</div>
-        <div class="chapter-content">
-          <h2>Muh. Idris</h2>
-          <div class="meta">Blok K - No. 1</div>
-          <p>Mayor Purn, Veteran Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 13 Juni 1990</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AM</div>
-        <div class="chapter-content">
-          <h2>Drs. H. Andi Maulana Nyompa</h2>
-          <div class="meta">Blok K - No. 2</div>
-          <p>Pembina Utama Muda IV/C, Veteran Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 28 September 1986</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AR</div>
-        <div class="chapter-content">
-          <h2>Abd. Rahman Amin</h2>
-          <div class="meta">Blok K - No. 3</div>
-          <p>Mayor Kasiterdim 1408/BS.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 29 April 1982</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SO</div>
-        <div class="chapter-content">
-          <h2>Soekarno</h2>
-          <div class="meta">Blok K - No. 4</div>
-          <p>Letkol TNI AD.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 08 Juni 1987</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">MS</div>
-        <div class="chapter-content">
-          <h2>M. Sadiran. G</h2>
-          <div class="meta">Blok K - No. 5</div>
-          <p>Mayor Kodam VII WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 08 Februari 1990</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">HA</div>
-        <div class="chapter-content">
-          <h2>Hamzah</h2>
-          <div class="meta">Blok K - No. 6</div>
-          <p>Kolonel Purn, Veteran PKRI.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 12 Februari 1990</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">LI</div>
-        <div class="chapter-content">
-          <h2>Liong</h2>
-          <div class="meta">Blok K - No. 7</div>
-          <p>Pelda Kodam XIV HN.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 26 Mei 1985</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">SU</div>
-        <div class="chapter-content">
-          <h2>Sukandar</h2>
-          <div class="meta">Blok K - No. 8</div>
-          <p>Peltu Hubdam VII/WRB.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 26 Januari 1990</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AA</div>
-        <div class="chapter-content">
-          <h2>Adji Ardja Kasuma</h2>
-          <div class="meta">Blok K - No. 9</div>
-          <p>Pelda Purn, Veteran PKRI.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 21 Maret 1989</p></div>
-        </div>
-      </article>
-
-      <article class="ebook-chapter">
-        <div class="img-placeholder">AR</div>
-        <div class="chapter-content">
-          <h2>Abdul Rivai Banto Kr. Bulu</h2>
-          <div class="meta">Blok K - No. 10</div>
-          <p>PNS Kejati Sulsel, Veteran Gol. A.</p>
-          <div class="data-singkat"><p><strong>Wafat:</strong> 30 Juni 1984</p></div>
-        </div>
-      </article>
-
+<div id="ebook">
+  
+  <div class="hard">
+    <div class="cover-content">
+      <h1>Jejak Pahlawan Makassar</h1>
+      <p>Ensiklopedia Tokoh Pahlawan Nasional & Daftar Prajurit TMP Panaikang</p>
+      <br>
+      <small>Edisi Digital Lengkap</small>
     </div>
   </div>
+  
+  <div class="page">
+    <img src="pettarani.png" alt="A. Pangerang Pettarani" onerror="this.src='https://placehold.co/600x800/eee/999?text=APP'">
+  </div>
+  <div class="text-page">
+    <h3>Andi Pangerang Pettarani</h3>
+    <p><strong>Gubernur Sulawesi Pertama</strong></p>
+    <p>Putra dari Raja Bone Andi Mappanyukki. Ia adalah tokoh kunci dalam perjuangan kemerdekaan di Sulawesi Selatan dan menjabat sebagai Gubernur Sulawesi pertama (1956–1960).</p>
+    <p>Lahir: 14 Mei 1903<br>Wafat: 12 Agustus 1975<br>Makam: TMP Panaikang</p>
+  </div>
+
+  <div class="page">
+    <img src="mappanyukki.png" alt="Andi Mappanyukki" onerror="this.src='https://placehold.co/600x800/eee/999?text=AM'">
+  </div>
+  <div class="text-page">
+    <h3>Andi Mappanyukki</h3>
+    <p><strong>Raja Bone ke-32</strong></p>
+    <p>Bangsawan tinggi yang gigih melawan kolonial Belanda. Ia pernah diasingkan karena menolak bekerja sama dan memimpin raja-raja Sulsel bergabung dengan NKRI.</p>
+    <p>Lahir: 1885<br>Wafat: 18 April 1967<br>Makam: TMP Panaikang</p>
+  </div>
+
+  <div class="page">
+    <img src="Wolter_Mongisidi.png" alt="R. Wolter Mongisidi" onerror="this.src='https://placehold.co/600x800/eee/999?text=RWM'">
+  </div>
+  <div class="text-page">
+    <h3>Robert Wolter Mongisidi</h3>
+    <p><strong>Pemimpin LAPRIS</strong></p>
+    <p>Pemimpin gerilya pemuda di Makassar yang sangat ditakuti Belanda. Dikenal dengan semangat "Setia Hingga Akhir". Dieksekusi mati di usia muda.</p>
+    <p>Lahir: 14 Februari 1925<br>Wafat: 5 September 1949<br>Makam: TMP Panaikang</p>
+  </div>
+
+  <div class="page">
+    <img src="andi.png" alt="Andi Djemma" onerror="this.src='https://placehold.co/600x800/eee/999?text=AD'">
+  </div>
+  <div class="text-page">
+    <h3>Andi Djemma</h3>
+    <p><strong>Datu Luwu</strong></p>
+    <p>Raja Luwu yang memimpin Perlawanan Semesta Rakyat Luwu melawan sekutu dan NICA. Pendukung kuat kemerdekaan RI.</p>
+    <p>Wafat: 23 Februari 1965</p>
+  </div>
+
+  <div class="page">
+    <img src="Andi_Depu.png" alt="Andi Depu" onerror="this.src='https://placehold.co/600x800/eee/999?text=ADP'">
+  </div>
+  <div class="text-page">
+    <h3>Andi Depu</h3>
+    <p><strong>Ibu Agung</strong></p>
+    <p>Raja Balanipa ke-52 dan Srikandi Mandar yang berani mempertahankan bendera Merah Putih di hadapan pasukan NICA.</p>
+    <p>Wafat: Juni 1985</p>
+  </div>
+
+  <div class="text-page list-page">
+    <h3>Daftar Prajurit TMP</h3>
+    
+    <h4>Blok I</h4>
+    <div class="list-item"><strong>Hj. Sri Hamdiking</strong> - Sersan Mayor Veteran Gol. A (Wafat 2009)</div>
+    <div class="list-item"><strong>Muh. Taiyeb</strong> - Peltu Purn Pol (Wafat 2009)</div>
+    <div class="list-item"><strong>H. Nurdin</strong> - Lettu Purn (Wafat 2009)</div>
+    <div class="list-item"><strong>H. Andi Abd. Rachman</strong> - Peltu Purn (Wafat 2009)</div>
+    <div class="list-item"><strong>Hj. Maryanti Djafar</strong> - Serma Purn (Wafat 2009)</div>
+    <div class="list-item"><strong>H. M. Jasin Limpo</strong> - Kolonel Purn (Wafat 2009)</div>
+    <div class="list-item"><strong>Abd. Halim</strong> - Mayor Purn (Wafat 2009)</div>
+    
+    <h4>Blok J</h4>
+    <div class="list-item"><strong>Luter Sima</strong> - Prada (Gugur 1967)</div>
+    <div class="list-item"><strong>Yusuf Mohon</strong> - Pelda (Tewas 1975)</div>
+    <div class="list-item"><strong>Empulembang</strong> - Bratu Purn (Tewas 1978)</div>
+    <div class="list-item"><strong>Mezak Urath</strong> - Peltu Purn (Wafat 1979)</div>
+    <div class="list-item"><strong>Wagiran</strong> - Peltu Purn TNI AU (Gugur 1985)</div>
+  </div>
+
+  <div class="text-page list-page">
+    <h3>Daftar Prajurit TMP</h3>
+    
+    <h4>Blok P</h4>
+    <div class="list-item"><strong>H. Bachtiar (Karaeng Leo)</strong> - Brigjen TNI (Wafat 2021)</div>
+    <div class="list-item"><strong>Saiman Pombala</strong> - Mayor Purn (Wafat 2021)</div>
+    <div class="list-item"><strong>Muhammad Alim</strong> - Hakim Konstitusi (Wafat 2021)</div>
+    <div class="list-item"><strong>H. Liwang</strong> - Veteran Pembela (Wafat 2021)</div>
+    
+    <h4>Blok O</h4>
+    <div class="list-item"><strong>H. Yosfiah</strong> - Mayor (Wafat 2001)</div>
+    <div class="list-item"><strong>Slamet S. BC</strong> - Mayor (Wafat 2001)</div>
+    <div class="list-item"><strong>Alwin</strong> - Praka Yonif Linud (Gugur 2001)</div>
+    <div class="list-item"><strong>Samsir</strong> - Prada Yon Lidup (Gugur 2001)</div>
+    <div class="list-item"><strong>H. Arifin Dg Sarro</strong> - Mayor (Wafat 2001)</div>
+    <div class="list-item"><strong>H. Abd. Syahban. N</strong> - Kapten (Wafat 2001)</div>
+  </div>
+
+  <div class="text-page list-page">
+    <h3>Daftar Prajurit TMP</h3>
+    
+    <h4>Blok A</h4>
+    <div class="list-item"><strong>Abdullah Saleh Tompo</strong> - Pejuang (Wafat 1946)</div>
+    <div class="list-item"><strong>H. Muharram Djaya</strong> - Letkol Purn (Wafat 2003)</div>
+    <div class="list-item"><strong>H. Hasan Basri</strong> - Mayor (Wafat 2004)</div>
+    <div class="list-item"><strong>Moh Yusuf SB</strong> - Pejuang (Gugur 1967)</div>
+    <div class="list-item"><strong>H. Ady Mangilep</strong> - Kolonel Inf (Wafat 2003)</div>
+    
+    <h4>Blok C</h4>
+    <div class="list-item"><strong>Hadi</strong> - Prds (Gugur 1956)</div>
+    <div class="list-item"><strong>Djabir</strong> - Prdd (Gugur 1955)</div>
+    <div class="list-item"><strong>Aning</strong> - Prds (Gugur 1950)</div>
+    <div class="list-item"><strong>Mappanganro</strong> - Pratu (Wafat 1955)</div>
+    <div class="list-item"><strong>U. Djafar</strong> - Kapten (Gugur 1950)</div>
+    <div class="list-item"><strong>Suparman</strong> - Prds (Gugur 1950)</div>
+  </div>
+
+  <div class="text-page list-page">
+    <h3>Daftar Prajurit TMP</h3>
+    
+    <h4>Blok B</h4>
+    <div class="list-item"><strong>Soekijem</strong> - Prds (Gugur 1956)</div>
+    <div class="list-item"><strong>Sinrang</strong> - Kopral (Gugur 1957)</div>
+    <div class="list-item"><strong>Djohan</strong> - Kopda (Gugur 1957)</div>
+    <div class="list-item"><strong>Ladjaga</strong> - Prds (Gugur 1958)</div>
+    <div class="list-item"><strong>Bachtiar</strong> - Pratu (Gugur 1959)</div>
+    
+    <h4>Blok L</h4>
+    <div class="list-item"><strong>Lanto Dg Pasewang</strong> - Gubernur (Wafat 1959)</div>
+    <div class="list-item"><strong>Badau</strong> - Pelda Purn (Wafat 1967)</div>
+    <div class="list-item"><strong>A. Djamaluddin S</strong> - Prajurit (Gugur 1955)</div>
+    <div class="list-item"><strong>Husain Donri</strong> - Praka (Gugur 1963)</div>
+    <div class="list-item"><strong>Roy Barsono</strong> - Pelda CPM (Tewas 1961)</div>
+  </div>
+  
+  <div class="text-page list-page">
+    <h3>Daftar Prajurit TMP</h3>
+    
+    <h4>Blok M</h4>
+    <div class="list-item"><strong>R. Agus Suparmanto</strong> - Letda Purn (Wafat 1994)</div>
+    <div class="list-item"><strong>A. Djunaid</strong> - Mayor Inf (Wafat 1993)</div>
+    <div class="list-item"><strong>M. Ishak Tartar</strong> - Kapten Purn (Wafat 1993)</div>
+    <div class="list-item"><strong>Sultan Dg. Radja</strong> - Mayor Purn (Wafat 1992)</div>
+    
+    <h4>Blok N</h4>
+    <div class="list-item"><strong>H. Andi Muh. Amin Syam</strong> - Mayjen TNI (Wafat 2023)</div>
+    <div class="list-item"><strong>Dra. Hj. Aida Tallu Rahim</strong> - Ex-DPR (Wafat 2000)</div>
+    <div class="list-item"><strong>Baco Gassing</strong> - Sertu (Wafat 2004)</div>
+    <div class="list-item"><strong>Soeyono</strong> - Mayor Purn (Wafat 2000)</div>
+    <div class="list-item"><strong>H. Umar Said Suraatmadja</strong> - Brigjen (Wafat 1999)</div>
+  </div>
+
+  <div class="text-page list-page">
+    <h3>Daftar Prajurit TMP</h3>
+    
+    <h4>Blok K</h4>
+    <div class="list-item"><strong>Muh. Idris</strong> - Mayor Purn (Wafat 1990)</div>
+    <div class="list-item"><strong>Drs. H. Andi Maulana Nyompa</strong> - PNS (Wafat 1986)</div>
+    <div class="list-item"><strong>Abd. Rahman Amin</strong> - Mayor (Wafat 1982)</div>
+    <div class="list-item"><strong>Soekarno</strong> - Letkol TNI (Wafat 1987)</div>
+    <div class="list-item"><strong>M. Sadiran. G</strong> - Mayor (Wafat 1990)</div>
+    <div class="list-item"><strong>Hamzah</strong> - Kolonel Purn (Wafat 1990)</div>
+    <div class="list-item"><strong>Liong</strong> - Pelda (Wafat 1985)</div>
+  </div>
+
+  <div class="hard">
+    <div class="cover-content">
+      <h2>Selesai</h2>
+      <p>Terima kasih atas jasa para pahlawan.</p>
+    </div>
+  </div>
+  
+  <div class="hard"></div>
+</div>
+
+<div class="nav">
+  <button id="prev">&#10094; Sebelumnya</button>
+  <button id="next">Selanjutnya &#10095;</button>
+</div>
+
+<audio id="flip-sound" src="flip.mp3"></audio>
+
+<script>
+  $(document).ready(function() {
+
+    // Logika Responsif Ukuran Buku
+    var bookHeight = $(window).height() * 0.85; 
+    var pageHeight = bookHeight;
+    var pageWidth = pageHeight * (2/3); 
+    var bookWidth = pageWidth * 2; 
+
+    // Set CSS dinamis agar buku pas di layar
+    $('#ebook').css({
+      'height': pageHeight + 'px',
+      'width': bookWidth + 'px'
+    });
+
+    $('#ebook .page, #ebook .hard, #ebook .text-page, .cover-content').css({
+      'height': pageHeight + 'px',
+      'width': pageWidth + 'px'
+    });
+
+    // Inisialisasi Turn.js
+    $('#ebook').turn({
+      width: bookWidth,
+      height: bookHeight,
+      elevation: 50,    
+      gradients: true,  
+      autoCenter: true,
+      display: 'double',
+      duration: 1000
+    });
+    
+    // Sound Effect Logic
+    const flipSound = document.getElementById('flip-sound');
+
+    $('#ebook').bind('turning', function(event, page, view) {
+      if(flipSound) {
+          flipSound.currentTime = 0; 
+          flipSound.play().catch(function(e){ console.log("Audio play failed:", e); });
+      }
+    });
+
+    // Tombol Navigasi
+    $('#next').click(function(e) {
+      e.preventDefault();
+      $('#ebook').turn('next'); 
+    });
+
+    $('#prev').click(function(e) {
+      e.preventDefault();
+      $('#ebook').turn('previous'); 
+    });
+
+    // Keyboard Navigation
+    $(document).keydown(function(e) {
+      if (e.keyCode === 37) { // Kiri
+        $('#ebook').turn('previous');
+      } else if (e.keyCode === 39) { // Kanan
+        $('#ebook').turn('next');
+      }
+    });
+
+    // Responsif saat resize window
+    $(window).resize(function() {
+        var nHeight = $(window).height() * 0.85;
+        var nPageW = nHeight * (2/3);
+        var nBookW = nPageW * 2;
+        
+        $('#ebook').turn('size', nBookW, nHeight);
+        
+        $('#ebook .page, #ebook .hard, #ebook .text-page, .cover-content').css({
+          'height': nHeight + 'px',
+          'width': nPageW + 'px'
+        });
+    });
+
+  });
+</script>
 
 </body>
 </html>

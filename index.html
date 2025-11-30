@@ -3,260 +3,278 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pahlawan Makassar</title>
+  <title>Pahlawan Makassar - TMP Panaikang</title>
   <style>
     :root {
-      --primary: hsl(25, 85%, 55%);
-      --secondary: hsl(210, 30%, 25%);
-      --background: hsl(210, 20%, 12%);
-      --card-bg: hsl(210, 20%, 18%);
-      --text-color: hsl(210, 15%, 90%);
-      --light-text: hsl(210, 10%, 65%);
+      /* PALET WARNA TERANG (CLEAN & BRIGHT) */
+      --primary: #d35400;       /* Aksen Oranye */
+      --primary-hover: #e67e22;
+      --heading: #2c3e50;       /* Biru Gelap untuk Judul */
+      --text: #4a4a4a;          /* Abu-abu gelap untuk teks */
+      --bg-body: #f8f9fa;       /* Abu-abu sangat muda (Background) */
+      --bg-card: #ffffff;       /* Putih (Kartu) */
+      --shadow: 0 10px 30px rgba(0,0,0,0.08); /* Bayangan lembut */
+      --border-radius: 12px;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-      background: var(--background);
-      color: var(--text-color);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-body);
+      color: var(--text);
       line-height: 1.6;
+      padding-bottom: 100px; /* Ruang untuk tombol floating */
     }
 
+    /* HEADER */
     header {
-      background: var(--card-bg);
-      color: var(--text-color);
-      padding: 20px 30px;
-      font-size: 1.6rem;
-      font-weight: 700;
+      background: var(--bg-card);
+      color: var(--primary);
+      padding: 25px 30px;
+      font-size: 1.8rem;
+      font-weight: 800;
       text-align: center;
       position: sticky;
       top: 0;
-      z-index: 50;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-      transition: background-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    header.header-scrolled {
-      background-color: hsl(210, 20%, 22%);
-      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
-    }
-
-    .ebook {
-      background: var(--card-bg);
-      max-width: 1000px;
-      margin: 30px auto 0;
-      padding: 30px 30px;
-      border-radius: 12px;
-      text-align: center;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .ebook h2 { margin-top: 0; color: var(--primary); font-size: 1.6rem; }
-    .ebook p { color: var(--light-text); font-size: 0.95rem; margin-bottom: 25px; }
-
-    .ebook-btn {
-      display: inline-block;
-      padding: 14px 28px;
-      background: var(--primary);
-      color: white;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.05rem;
-      transition: background 0.3s ease, transform 0.2s ease;
-      box-shadow: 0 4px 12px hsla(25, 85%, 55%, 0.3);
-    }
-
-    .ebook-btn:hover {
-      background: hsl(25, 95%, 60%);
-      transform: translateY(-3px);
-    }
-
-    .section-title {
-      text-align: center;
-      margin: 50px 0 20px;
-      color: var(--primary);
-      font-size: 1.5rem;
+      z-index: 100;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
       text-transform: uppercase;
       letter-spacing: 1px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      padding-bottom: 10px;
-      max-width: 1000px;
-      margin-left: auto;
-      margin-right: auto;
+      border-bottom: 3px solid var(--primary);
     }
 
+    /* TOMBOL UNDUH FLOATING (POJOK KANAN BAWAH) */
+    .download-fab {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 5px 20px rgba(211, 84, 0, 0.4);
+      transition: transform 0.3s ease, background 0.3s ease;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+    }
+
+    .download-fab:hover {
+      transform: translateY(-5px);
+      background: var(--primary-hover);
+    }
+
+    /* JUDUL SECTION */
+    .section-title {
+      text-align: center;
+      margin: 60px 0 30px;
+      color: var(--heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+    }
+    
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--primary);
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    /* JUDUL BLOK (I, J, K, dst) */
     .block-header {
       grid-column: 1 / -1;
-      color: var(--text-color);
+      background: linear-gradient(to right, var(--heading), var(--primary));
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 8px;
       font-size: 1.3rem;
+      font-weight: bold;
       margin-top: 40px;
-      margin-bottom: 10px;
-      padding-bottom: 5px;
-      border-bottom: 1px solid var(--primary);
+      margin-bottom: 15px;
+      box-shadow: var(--shadow);
     }
 
+    /* GRID GALLERY */
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 30px;
-      padding: 20px 30px;
-      max-width: 1000px;
+      gap: 25px;
+      padding: 0 25px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
+    /* KARTU PAHLAWAN */
     .card {
-      background: var(--card-bg);
-      border-radius: 12px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.4s ease;
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(0,0,0,0.03);
       display: flex;
       flex-direction: column;
+      position: relative;
     }
 
     .card:hover {
-      transform: translateY(-8px) scale(1.02);
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      border-color: rgba(211, 84, 0, 0.3);
     }
 
+    /* GAMBAR DI KARTU */
     .card img {
       width: 100%;
-      aspect-ratio: 16 / 10;
+      height: 250px; /* Tinggi gambar seragam */
       object-fit: cover;
       object-position: top;
-      display: block;
-    }
-
-    .card-placeholder {
-      width: 100%;
-      height: 180px;
-      background: linear-gradient(135deg, #2c3e50, #4ca1af);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: rgba(255,255,255,0.2);
-      font-size: 3rem;
-      font-weight: bold;
+      background-color: #e9ecef; /* Placeholder background */
+      border-bottom: 4px solid var(--primary);
     }
 
     .card-content {
-      padding: 15px 20px;
+      padding: 20px;
       flex-grow: 1;
     }
 
     .card h3 {
-      margin: 0 0 5px 0;
-      color: var(--primary);
-      font-size: 1.2rem;
-      font-weight: 600;
+      margin: 0 0 8px 0;
+      color: var(--heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
     }
 
     .card p {
       font-size: 0.9rem;
-      color: var(--light-text);
+      color: var(--text);
       margin: 0;
+      opacity: 0.8;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    /* POPUP STYLE */
+    /* POPUP MODAL STYLE */
     .popup-bg {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(44, 62, 80, 0.85); /* Backdrop gelap */
       backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 100;
+      z-index: 2000;
       padding: 20px;
+      animation: fadeIn 0.3s ease;
     }
 
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
     .popup {
-      background: var(--card-bg);
-      border-radius: 12px;
+      background: #fff;
+      border-radius: 16px;
       max-width: 600px;
       width: 100%;
       padding: 30px;
       position: relative;
-      color: var(--text-color);
-      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+      transform: scale(0.95);
+      animation: zoomIn 0.3s ease forwards;
     }
+
+    @keyframes zoomIn { to { transform: scale(1); } }
 
     .popup-layout {
       display: flex;
-      gap: 20px;
-      margin-bottom: 20px;
+      gap: 25px;
+      margin-bottom: 25px;
+      align-items: flex-start;
     }
 
-    .popup-layout img, .popup-layout .placeholder-popup {
-      width: 140px;
-      height: 140px;
-      border-radius: 8px;
+    .popup-layout img {
+      width: 150px;
+      height: 180px;
+      border-radius: 12px;
       object-fit: cover;
-      border: 1px solid rgba(255,255,255,0.1);
-      flex-shrink: 0;
       object-position: top;
-    }
-
-    .placeholder-popup {
-        background: linear-gradient(135deg, #2c3e50, #4ca1af);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-        font-weight: bold;
-        font-size: 3rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      border: 3px solid #eee;
+      flex-shrink: 0;
+      background-color: #e9ecef;
     }
 
     .popup-text h2 {
       margin-top: 0;
       color: var(--primary);
-      font-size: 1.6rem;
+      font-size: 1.8rem;
       line-height: 1.2;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .popup-text p {
+      font-size: 1rem;
+      color: #555;
+      margin: 5px 0;
     }
 
     .popup-actions {
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 20px;
+      text-align: center;
+      margin-top: 10px;
     }
 
     .close-btn {
       position: absolute;
       top: 15px;
       right: 15px;
-      font-size: 1.5rem;
+      font-size: 2rem;
       background: none;
       border: none;
       cursor: pointer;
-      color: var(--light-text);
+      color: #aaa;
+      line-height: 1;
+      transition: color 0.2s;
     }
+    .close-btn:hover { color: var(--primary); }
 
     .details-btn {
       display: block;
       width: 100%;
-      padding: 12px 0;
-      background: var(--primary);
+      padding: 14px 0;
+      background: var(--heading);
       color: white;
       border-radius: 8px;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       text-align: center;
+      transition: background 0.3s;
     }
+    .details-btn:hover { background: var(--primary); }
 
     @media (max-width: 600px) {
-      .popup-layout { flex-direction: column; text-align: center; align-items: center; }
-      .popup-layout img { width: 120px; height: 120px; }
+      .popup-layout { flex-direction: column; align-items: center; text-align: center; }
+      header { font-size: 1.4rem; padding: 20px; }
+      .section-title { font-size: 1.5rem; }
     }
   </style>
 </head>
@@ -264,17 +282,15 @@
 
   <header>Pahlawan Asal Makassar</header>
 
-  <section class="ebook">
-    <h2>E-Book Pahlawan Makassar</h2>
-    <p>Unduh rangkuman kisah para pahlawan hebat Sulawesi Selatan dalam satu E-book interaktif.</p>
-    <a href="ebook.html" class="ebook-btn" target="_blank">Unduh Sekarang</a>
-  </section>
+  <a href="ebook.html" class="download-fab" target="_blank">
+    📥 Unduh E-Book
+  </a>
 
   <h2 class="section-title">Tokoh Pahlawan Nasional</h2>
   <section class="gallery">
     
     <div class="card" onclick="showPopup('pettarani')">
-      <img src="pettarani.png" alt="A. Pangerang Pettarani" />
+      <img src="pettarani.png" alt="A. Pangerang Pettarani" onerror="this.src=defaultHeroImage" />
       <div class="card-content">
         <h3>A. Pangerang Pettarani</h3>
         <p>Gubernur Sulawesi Pertama & Tokoh Pejuang Kemerdekaan.</p>
@@ -282,7 +298,7 @@
     </div>
 
     <div class="card" onclick="showPopup('mappanyukki')">
-      <img src="mappanyukki.png" alt="Andi Mappanyukki" />
+      <img src="mappanyukki.png" alt="Andi Mappanyukki" onerror="this.src=defaultHeroImage" />
       <div class="card-content">
         <h3>Andi Mappanyukki</h3>
         <p>Raja Bone ke-32 dan Pahlawan Nasional.</p>
@@ -290,23 +306,15 @@
     </div>
 
     <div class="card" onclick="showPopup('andi_djemma')">
-      <img src="AndiDjemma.png" alt="Andi Djemma" />
+      <img src="AndiDjemma.png" alt="Andi Djemma" onerror="this.src=defaultHeroImage" />
       <div class="card-content">
         <h3>Andi Djemma</h3>
-        <p>Datu Luwu, Pahlawan Nasional dari Palopo.</p>
-      </div>
-    </div>
-
-    <div class="card" onclick="showPopup('emmy')">
-      <img src="emmy.png" alt="Emmy Saelan" />
-      <div class="card-content">
-        <h3>Emmy Saelan</h3>
-        <p>Srikandi Pejuang, Komandan LAPRIS.</p>
+        <p>Datu Luwu, Pahlawan Nasional.</p>
       </div>
     </div>
 
     <div class="card" onclick="showPopup('wolter')">
-      <img src="Wolter_Mongisidi.png" alt="Robert Wolter Mongisidi" />
+      <img src="Wolter_Mongisidi.png" alt="Robert Wolter Mongisidi" onerror="this.src=defaultHeroImage" />
       <div class="card-content">
         <h3>R. Wolter Mongisidi</h3>
         <p>Pemimpin LAPRIS, "Setia Hingga Akhir".</p>
@@ -314,7 +322,7 @@
     </div>
 
     <div class="card" onclick="showPopup('depu')">
-      <img src="Andi_Depu.png" alt="Andi Depu" />
+      <img src="Andi_Depu.png" alt="Andi Depu" onerror="this.src=defaultHeroImage" />
       <div class="card-content">
         <h3>Andi Depu (Ibu Agung)</h3>
         <p>Raja Balanipa ke-52 dan Srikandi Mandar.</p>
@@ -323,7 +331,7 @@
 
   </section>
 
-  <h2 class="section-title">Daftar Pahlawan TMP Panaikang</h2>
+  <h2 class="section-title">Daftar Prajurit TMP Panaikang</h2>
   <section class="gallery" id="tmp-gallery">
     </section>
 
@@ -335,53 +343,22 @@
   </div>
 
   <script>
-    // 1. DATA UTAMA (Pahlawan Nasional sesuai File Anda)
+    // =================================================================
+    // GAMBAR DEFAULT SILUET PRAJURIT (Data URI SVG) - POLOS
+    // =================================================================
+    const defaultHeroImage = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23e9ecef;stop-opacity:1'/%3E%3Cstop offset='100%25' style='stop-color:%23ced4da;stop-opacity:1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23a)'/%3E%3Cpath fill='%232c3e50' d='M200 100c-33.1 0-60 26.9-60 60s26.9 60 60 60 60-26.9 60-60-26.9-60-60-60zm0 140c-66.3 0-120 35.8-120 80v80h240v-80c0-44.2-53.7-80-120-80z' opacity='0.8'/%3E%3Ctext x='50%25' y='450' dominant-baseline='middle' text-anchor='middle' fill='%232c3e50' font-family='sans-serif' font-size='24' font-weight='bold' letter-spacing='2' opacity='0.5'%3EPAHLAWAN%3C/text%3E%3C/svg%3E";
+
+    // DATA UTAMA (Pahlawan Nasional)
     const heroes = {
-      pettarani: {
-        img: 'pettarani.png',
-        name: 'Andi Pangerang Pettarani',
-        desc: 'Putra Andi Mappanyukki, Gubernur Sulawesi pertama (1956–1960). Dimakamkan di TMP Panaikang.',
-        link: 'pettarani.html',
-        makam: 'TMP Panaikang'
-      },
-      mappanyukki: {
-        img: 'mappanyukki.png',
-        name: 'Andi Mappanyukki',
-        desc: 'Raja Bone ke-32, Pahlawan Nasional yang dimakamkan di TMP Panaikang.',
-        link: 'mappanyukki.html',
-        makam: 'TMP Panaikang'
-      },
-      andi_djemma: {
-        img: 'AndiDjemma.png',
-        name: 'Andi Djemma',
-        desc: 'Datu Luwu yang memimpin perlawanan rakyat Luwu. Pahlawan Nasional.',
-        link: 'AndiDjemma.html',
-        makam: 'Makam Raja-raja Luwu, Palopo'
-      },
-      emmy: {
-        img: 'emmy.png',
-        name: 'Emmy Saelan',
-        desc: 'Pejuang wanita Komandan LAPRIS yang gugur meledakkan granat di Kassi-Kassi.',
-        link: 'emmy_saelan.html',
-        makam: 'TMP Panaikang'
-      },
-      wolter: {
-        img: 'Wolter_Mongisidi.png',
-        name: 'Robert Wolter Mongisidi',
-        desc: 'Pemimpin perlawanan pemuda di Makassar yang dieksekusi Belanda pada 1949.',
-        link: 'woltermongisidi.html',
-        makam: 'TMP Panaikang'
-      },
-      depu: {
-        img: 'Andi_Depu.png',
-        name: 'Andi Depu',
-        desc: 'Srikandi Mandar, Raja Balanipa ke-52 yang gigih melawan Belanda.',
-        link: 'andidepu.html',
-        makam: 'TMP Panaikang (Dipindahkan)'
-      }
+      pettarani: { img: 'pettarani.png', name: 'Andi Pangerang Pettarani', desc: 'Gubernur Sulawesi pertama. Dimakamkan di TMP Panaikang.', link: 'pettarani.html', makam: 'TMP Panaikang' },
+      mappanyukki: { img: 'mappanyukki.png', name: 'Andi Mappanyukki', desc: 'Raja Bone ke-32.', link: 'mappanyukki.html', makam: 'TMP Panaikang' },
+      andi_djemma: { img: 'AndiDjemma.png', name: 'Andi Djemma', desc: 'Datu Luwu, Pahlawan Nasional.', link: 'AndiDjemma.html', makam: 'Palopo' },
+      emmy: { img: 'emmy.png', name: 'Emmy Saelan', desc: 'Pejuang wanita Komandan LAPRIS.', link: 'emmy_saelan.html', makam: 'TMP Panaikang' },
+      wolter: { img: 'Wolter_Mongisidi.png', name: 'Robert Wolter Mongisidi', desc: 'Pemimpin perlawanan pemuda di Makassar.', link: 'woltermongisidi.html', makam: 'TMP Panaikang' },
+      depu: { img: 'Andi_Depu.png', name: 'Andi Depu', desc: 'Srikandi Mandar.', link: 'andidepu.html', makam: 'TMP Panaikang (Dipindahkan)' }
     };
 
-    // 2. DATA TMP PANAIKANG (Blok I - K)
+    // DATA TMP PANAIKANG (Blok I - K)
     const tmpData = [
       { block: "Blok I", list: [
           {name: "Hj. Sri Hamdiking", desc: "Sersan Mayor Veteran Gol. A", file: "sri_hamdiking.html"},
@@ -509,7 +486,7 @@
       ]}
     ];
 
-    // 3. RENDER DATA OTOMATIS
+    // RENDER DATA OTOMATIS
     const gallery = document.getElementById('tmp-gallery');
     let contentHTML = '';
 
@@ -518,10 +495,8 @@
         
         blockData.list.forEach((hero, hIndex) => {
             const key = `tmp_${bIndex}_${hIndex}`;
-            
-            // Tambahkan ke objek heroes agar bisa dipopup
             heroes[key] = {
-                img: '', // Placeholder
+                img: defaultHeroImage, // Gunakan gambar default polos
                 name: hero.name,
                 desc: hero.desc,
                 link: hero.file,
@@ -530,7 +505,7 @@
 
             contentHTML += `
             <div class="card" onclick="showPopup('${key}')">
-              <div class="card-placeholder">${hero.name.charAt(0)}</div>
+              <img src="${defaultHeroImage}" alt="${hero.name}" />
               <div class="card-content">
                 <h3>${hero.name}</h3>
                 <p>${hero.desc}</p>
@@ -541,47 +516,30 @@
 
     gallery.innerHTML = contentHTML;
 
-    // 4. FUNGSI POPUP
+    // FUNGSI POPUP
     function showPopup(key) {
       const h = heroes[key];
-      
-      let imageHTML = '';
-      if (h.img && h.img !== '') {
-          imageHTML = `<img src="${h.img}" alt="${h.name}" />`;
-      } else {
-          imageHTML = `<div class="placeholder-popup">${h.name.charAt(0)}</div>`;
-      }
+      const imgSrc = (h.img && h.img !== '') ? h.img : defaultHeroImage;
 
       const content = `
         <div class="popup-layout">
-          ${imageHTML}
+          <img src="${imgSrc}" alt="${h.name}" onerror="this.src='${defaultHeroImage}'" />
           <div class="popup-text">
             <h2>${h.name}</h2>
+            <p class="popup-meta">${h.makam}</p>
             <p>${h.desc}</p>
-            ${h.makam ? `<p><strong>Lokasi:</strong> ${h.makam}</p>` : ''}
           </div>
         </div>
         <div class="popup-actions">
-          <a class="details-btn" href="${h.link}" target="_self">Lihat Penjelasan Lengkap</a>
-          <p class="qr-note"><em>Untuk informasi lebih lanjut, silakan pindai QR Code di lokasi makam.</em></p>
+          <a class="details-btn" href="${h.link}" target="_blank">Lihat Penjelasan Lengkap</a>
         </div>
       `;
       document.getElementById('popup-content').innerHTML = content;
-      
-      const popupBg = document.getElementById('popup-bg');
-      popupBg.classList.remove('closing');
-      popupBg.style.display = 'flex';
+      document.getElementById('popup-bg').style.display = 'flex';
     }
 
     function closePopup(event) {
-      const popupBg = document.getElementById('popup-bg');
-      if (event.target.id === 'popup-bg' || event.target.closest('.close-btn')) {
-        popupBg.classList.add('closing');
-        setTimeout(() => {
-          popupBg.style.display = 'none';
-          popupBg.classList.remove('closing');
-        }, 400); 
-      }
+      document.getElementById('popup-bg').style.display = 'none';
     }
   </script>
 </body>
